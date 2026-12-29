@@ -1,0 +1,1950 @@
+[
+  {
+    "version": "1.0",
+    "dataId": 425,
+    "sourceId": null,
+    "sourceType": "TASK",
+    "sourceName": "425",
+    "validity": "UNKNOWN",
+    "classifications": [],
+    "instances": [
+      {
+        "trackId": "83",
+        "trackName": "83",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 4.921425,
+            "y": -21.011795,
+            "z": -0.249588
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 3.032257
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 7.026196,
+            "y": 2.363247,
+            "z": 2.861865
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "bf3e9281-4aed-4d8f-8409-4f2b65dbe379",
+        "type": "3D_BOX",
+        "classId": 360060,
+        "className": "Truck",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "195b6d90-992d-4037-bf08-f0f67d92331c",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "4217",
+        "trackName": "4217",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 35.37159,
+            "y": 3.533386,
+            "z": -1.188371
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.354894
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 0.634283,
+            "y": 0.567309,
+            "z": 1.56276
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "f055befe-79c5-48fc-8670-31b79633242d",
+        "type": "3D_BOX",
+        "classId": 360077,
+        "className": "Pedestrian",
+        "classNumber": null,
+        "classValues": []
+      },
+      {
+        "trackId": "16",
+        "trackName": "16",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -10.339722,
+            "y": -3.164093,
+            "z": -0.759456
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 1.591358
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 5.005214,
+            "y": 1.890528,
+            "z": 1.753743
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "4abf6a5e-48fd-4191-b100-d030624ae0dd",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "7298eee8-7d3c-4abe-9f82-4cd40bd44b19",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "3890",
+        "trackName": "3890",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -3.90657,
+            "y": 10.758911,
+            "z": -0.994003
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 2.726273
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 0.421961,
+            "y": 0.451517,
+            "z": 1.46375
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "bb9929c9-6fb2-4808-a2d2-f8a4dae4f612",
+        "type": "3D_BOX",
+        "classId": 360077,
+        "className": "Pedestrian",
+        "classNumber": null,
+        "classValues": []
+      },
+      {
+        "trackId": "3317",
+        "trackName": "3317",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 11.682022,
+            "y": 0.147903,
+            "z": -1.206358
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -2.950305
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.713924,
+            "y": 1.777972,
+            "z": 1.529572
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "e2f710c2-b939-49a3-a9df-d0975c5fa804",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "80288a5a-b17f-4247-8bb6-af40fd6473b5",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "464",
+        "trackName": "464",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -4.948692,
+            "y": -2.772263,
+            "z": -1.100652
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 1.565547
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 3.569481,
+            "y": 1.571654,
+            "z": 1.474505
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "471f2b73-f4f2-4ee9-856c-44b9e4b2270c",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "c6a29e1f-800f-46dd-ba5e-6a702b321d61",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "4102",
+        "trackName": "4102",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 40.157051,
+            "y": -8.687752,
+            "z": -1.298934
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -0.030688
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 3.719044,
+            "y": 1.600216,
+            "z": 1.624456
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "500d4d22-f139-46d9-99a4-e145ceb31b8d",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "45107522-6fd1-4b5e-bd7f-3d7c8d069dda",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "9",
+        "trackName": "9",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -16.975372,
+            "y": -18.686066,
+            "z": -0.708031
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.624993
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.479671,
+            "y": 1.782692,
+            "z": 1.702047
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "1a779d98-2e54-45bd-8715-dfc7af8d764d",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "906dc35e-c875-4d4d-8aa4-f2b97ebb7385",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "1887",
+        "trackName": "1887",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -19.102776,
+            "y": -1.745102,
+            "z": -0.905455
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 1.526042
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.25558,
+            "y": 1.716994,
+            "z": 1.627915
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "ab3df9a3-c677-4612-bd8e-8a3f0022106e",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "b834f94b-a7db-4546-9d31-54a2d7cf0830",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "5",
+        "trackName": "5",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -22.244087,
+            "y": -19.029167,
+            "z": -0.679621
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.544671
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 3.228246,
+            "y": 1.489829,
+            "z": 1.724525
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "d091b72a-dc7c-4372-82ed-0b4a761204b2",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "66ea3dc0-f8c0-45ad-b359-0c89bc002b71",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "706",
+        "trackName": "706",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 0.858521,
+            "y": 8.404518,
+            "z": -0.963685
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -3.099573
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.384978,
+            "y": 1.71639,
+            "z": 1.616912
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "6b73c0fc-00f5-4e4c-8cce-dfd989a4b4f5",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "6e29fb88-ef15-4a1a-b611-5b0043359f8b",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "141",
+        "trackName": "141",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -42.896393,
+            "y": -25.554771,
+            "z": -0.106888
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -0.094868
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 5.114845,
+            "y": 1.870067,
+            "z": 1.870569
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "00900e72-7bf2-4619-ab28-a120a379bfb6",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "77a7cf1e-667c-442f-8906-529ebef02a87",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "225",
+        "trackName": "225",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -13.773972,
+            "y": -2.311874,
+            "z": -0.928899
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.608139
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.164922,
+            "y": 1.691963,
+            "z": 1.528971
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "69eca274-695b-44b6-a51f-be66a8d3812e",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "54fc23d5-5642-48c2-a18d-f56db2a46b6c",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "384",
+        "trackName": "384",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -7.588058,
+            "y": -2.785873,
+            "z": -1.013571
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 1.582364
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.052691,
+            "y": 1.649437,
+            "z": 1.318377
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "f8d13580-d57a-4eca-b412-6d73451ac5b5",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "d6c72edc-e9bd-41e5-88b0-cf25848687b5",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "34",
+        "trackName": "34",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -14.400314,
+            "y": -18.321381,
+            "z": -0.934874
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 1.522862
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.300386,
+            "y": 1.733606,
+            "z": 1.457566
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "e716f3d3-6fe4-4c5a-9e40-06c98d3857c7",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "5f931c55-93ee-4221-a4ff-2449eba42ae3",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "616",
+        "trackName": "616",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 1.492142,
+            "y": 2.801773,
+            "z": -1.117771
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -0.035657
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.291603,
+            "y": 1.700136,
+            "z": 1.373518
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "f57c8d67-8e8f-49a1-bcc5-5fdc8b47a08e",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "00ee3031-e1e8-4dd1-9932-c540811eb1f7",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "4272",
+        "trackName": "4272",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 32.315086,
+            "y": 28.328621,
+            "z": -1.859051
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.734613
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.306076,
+            "y": 1.674141,
+            "z": 1.553333
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "8409ae79-d752-43b2-af47-baeb1cbf9bd8",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "f4d4941d-689c-4698-999f-ceb7af2d3269",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "4429",
+        "trackName": "4429",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 49.042732,
+            "y": 72.323296,
+            "z": -2.143168
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -2.090903
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.646508,
+            "y": 1.810162,
+            "z": 1.857818
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "31bbcb26-b3e7-4068-a678-79cf794fa582",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "800e3a1f-f359-46a4-841f-148a678b3955",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "344",
+        "trackName": "344",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -7.15255,
+            "y": -20.720955,
+            "z": -0.947355
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.612969
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.06574,
+            "y": 1.686673,
+            "z": 1.488189
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "af2cb2ca-5095-422e-bc47-29c179354637",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "5ecc27a5-18d1-4243-9c93-9304f3f92642",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "3524",
+        "trackName": "3524",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 61.02137,
+            "y": 28.448677,
+            "z": -2.182081
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.505673
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 3.749387,
+            "y": 1.588938,
+            "z": 1.607187
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "3e702ee8-dd70-4fd6-b389-881444bb16c5",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "41d5bc31-d523-40d0-956d-3efee1ed32da",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "4138",
+        "trackName": "4138",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 44.591759,
+            "y": -4.636772,
+            "z": -1.458108
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.406715
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.207225,
+            "y": 1.717897,
+            "z": 1.564048
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "bfeca047-8abd-45f9-ba27-d0cd21ee2700",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "1e940b5e-c1b3-4bce-a753-4b9057a344c5",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "4324",
+        "trackName": "4324",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 29.015068,
+            "y": -14.109085,
+            "z": -1.09368
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.550347
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.390529,
+            "y": 1.728685,
+            "z": 1.4786
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "62cbe9f2-07e4-44c8-b391-46420c0348f1",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "2ab504bf-d774-47f2-8ef7-64b9b45af3f8",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "3690",
+        "trackName": "3690",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 27.747795,
+            "y": -49.706085,
+            "z": -0.203599
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.582223
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.602722,
+            "y": 1.726563,
+            "z": 1.613244
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "e82c10fb-fd82-4973-a6e6-e5028e789ff2",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "fe45f340-1c5c-44a3-8b5f-5302fefec224",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "1129",
+        "trackName": "1129",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 53.964836,
+            "y": 40.375862,
+            "z": -2.436748
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.466014
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 3.858304,
+            "y": 1.611446,
+            "z": 1.655011
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "cbd3375c-2283-4a73-82f3-1dab3f8f0200",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "cf285817-40d2-4672-83ad-665ac85c895e",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "4059",
+        "trackName": "4059",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 42.882179,
+            "y": 48.171394,
+            "z": -2.224111
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 3.024452
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 3.70512,
+            "y": 1.610832,
+            "z": 1.550187
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "64fd9c3d-96ae-4624-8522-6d2cae116678",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "92c5b986-f9e8-44d3-b524-36b43b73a711",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "3856",
+        "trackName": "3856",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 41.193138,
+            "y": 23.827919,
+            "z": -1.829228
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -0.207805
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.25033,
+            "y": 1.721672,
+            "z": 1.548134
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "024f61a6-1d51-418e-a7f3-f7edbf017370",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "f08e4171-832a-4817-8e2c-7f5d37cd09ca",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "3042",
+        "trackName": "3042",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 0.653915,
+            "y": 11.01062,
+            "z": -1.045937
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 3.111986
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 3.697557,
+            "y": 1.575287,
+            "z": 1.535152
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "0b347058-fbc8-482e-bb84-08ae95ba1402",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "d3832ab8-66ac-4166-861d-b2549306f067",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "458",
+        "trackName": "458",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -48.193298,
+            "y": -30.577705,
+            "z": -0.01515
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 2.992957
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.414942,
+            "y": 1.738552,
+            "z": 1.705424
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "c7c1feaf-d546-4704-81a7-376c4bad6020",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "4177fe54-f21c-4076-bde3-4423693c8e5b",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "4439",
+        "trackName": "4439",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 19.823021,
+            "y": -7.975006,
+            "z": -1.358743
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.274103
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 0.562734,
+            "y": 0.565501,
+            "z": 1.493567
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "aa434057-1691-4f2f-9945-4c83ab69fd1e",
+        "type": "3D_BOX",
+        "classId": 360077,
+        "className": "Pedestrian",
+        "classNumber": null,
+        "classValues": []
+      },
+      {
+        "trackId": "3529",
+        "trackName": "3529",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 2.465576,
+            "y": -29.54744,
+            "z": -0.703726
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 0.271763
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.800762,
+            "y": 1.78945,
+            "z": 1.579699
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "5fe862c4-820a-4502-a609-1f7a85b5f41e",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "83a94f79-3706-4d90-8ef9-0af488922eb0",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "3534",
+        "trackName": "3534",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 53.848579,
+            "y": 21.041336,
+            "z": -2.217963
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.511929
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.524063,
+            "y": 1.736142,
+            "z": 1.559675
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "0c68e72f-58f4-46ad-9a73-b747ad99695a",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "4f203018-cf89-4a8d-907e-48f14e3b1b8a",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "3393",
+        "trackName": "3393",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 63.586372,
+            "y": 29.604683,
+            "z": -2.009645
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.518443
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 3.739097,
+            "y": 1.568785,
+            "z": 1.571343
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "90c9c78c-b5d3-41e3-81b2-719380fe98d4",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "af5d295b-2b1a-4492-9185-6fe7444f9ae2",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "2738",
+        "trackName": "2738",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -42.284973,
+            "y": -30.906189,
+            "z": -0.374285
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -0.046103
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.267049,
+            "y": 1.68024,
+            "z": 1.445667
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "a9d91cf8-a77a-4492-820d-9e608665e1ba",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "4dc8d5b2-ea3e-4b21-aca7-85eb4795f7af",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "2626",
+        "trackName": "2626",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 49.366463,
+            "y": 40.216591,
+            "z": -2.311973
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 1.705063
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.237249,
+            "y": 1.715322,
+            "z": 1.691355
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "b92ca54e-802c-4cb8-b2f8-76a978106890",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "c8a2e790-9798-4254-91c1-388f3020a814",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "438",
+        "trackName": "438",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": -0.973495,
+            "y": -24.777084,
+            "z": -0.775443
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -2.831615
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.433725,
+            "y": 1.746592,
+            "z": 1.511064
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "65e89825-bc91-4a21-805f-45e98dcb38bf",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "a40ea4a2-9b0a-4572-bd11-a02f82c51b57",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "4115",
+        "trackName": "4115",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 49.249748,
+            "y": 46.956398,
+            "z": -2.276895
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": 2.909442
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 4.678355,
+            "y": 1.799129,
+            "z": 1.627875
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "2c3ad326-eae2-4ffd-9a7b-befb4d523d6a",
+        "type": "3D_BOX",
+        "classId": 360059,
+        "className": "Car",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "67256a5e-2961-4f90-8cfa-6c5dfd785359",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      },
+      {
+        "trackId": "4132",
+        "trackName": "4132",
+        "groups": [],
+        "contour": {
+          "center3D": {
+            "x": 68.949287,
+            "y": 28.307945,
+            "z": -1.800593
+          },
+          "pointN": 0,
+          "points": [],
+          "rotation3D": {
+            "x": 0,
+            "y": 0,
+            "z": -1.660632
+          },
+          "sensorDistance": null,
+          "size3D": {
+            "x": 7.249642,
+            "y": 2.327894,
+            "z": 2.632368
+          }
+        },
+        "modelConfidence": null,
+        "modelClass": "",
+        "classVersion": 1,
+        "isValid": null,
+        "note": null,
+        "start": null,
+        "end": null,
+        "deviceName": "lidar_point_cloud_0",
+        "deviceFrame": null,
+        "bevFrameName": null,
+        "index": null,
+        "role": null,
+        "content": null,
+        "id": "ac97aa32-74c3-4afb-974b-bb47bbb4dd17",
+        "type": "3D_BOX",
+        "classId": 360060,
+        "className": "Truck",
+        "classNumber": null,
+        "classValues": [
+          {
+            "attributeVersion": 1,
+            "id": "4ca1796f-55da-4278-8e6f-2ea8e0d94c1d",
+            "isLeaf": true,
+            "name": "winker_continuously",
+            "type": "RADIO",
+            "value": "0_No"
+          }
+        ]
+      }
+    ],
+    "segments": [],
+    "entities": [],
+    "relations": []
+  }
+]

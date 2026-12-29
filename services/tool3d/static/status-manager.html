@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý trạng thái Scene</title>
+  <link rel="stylesheet" href="/status-manager.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">BRYCEN BPO 3D · STATUS</p>
+        <h1>Quản lý trạng thái Scene</h1>
+        <p class="subtitle">Tổng hợp trạng thái ID từ thư mục scene_status trên máy này.</p>
+      </div>
+      <button id="refresh" class="button button-primary" type="button">Làm mới</button>
+    </header>
+
+    <p id="page-error" class="notice notice-error" role="alert" hidden></p>
+
+    <div class="dashboard-layout">
+      <nav class="side-nav" role="tablist" aria-label="Loại thống kê">
+        <button id="tab-scenes" class="nav-tab" type="button" role="tab" aria-selected="true" aria-controls="scene-view">
+          <span class="nav-number">1</span><span>Thống kê Scene</span>
+        </button>
+        <button id="tab-accounts" class="nav-tab" type="button" role="tab" aria-selected="false" aria-controls="account-view" tabindex="-1">
+          <span class="nav-number">2</span><span>Thống kê Account</span>
+        </button>
+      </nav>
+
+      <div class="view-content">
+        <section id="scene-view" class="tab-panel" role="tabpanel" aria-labelledby="tab-scenes">
+          <section class="summary-grid" aria-label="Tổng quan Scene">
+            <article class="summary-card"><span class="summary-label">Bộ trạng thái Scene</span><strong id="total-scenes">—</strong></article>
+            <article class="summary-card"><span class="summary-label">Tổng ID</span><strong id="total-ids">—</strong></article>
+            <article class="summary-card"><span class="summary-label">A hoàn tất trở lên</span><strong id="total-a">—</strong></article>
+            <article class="summary-card"><span class="summary-label">C hoàn tất trở lên</span><strong id="total-c">—</strong></article>
+            <article class="summary-card"><span class="summary-label">SC hoàn tất</span><strong id="total-sc">—</strong></article>
+            <article class="summary-card"><span class="summary-label">PASS</span><strong id="total-pass">—</strong></article>
+          </section>
+
+          <p class="hint">Các thư mục cùng tên Scene được gộp; mỗi ID chỉ tính một lần và trạng thái lấy từ file cập nhật gần nhất. Bảng chi tiết hiển thị mã review nguồn của từng ID.</p>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Danh sách Scene</h2>
+                <p>Chọn một Scene để xem trạng thái chi tiết theo ID.</p>
+              </div>
+              <label class="search">
+                <span class="sr-only">Tìm Scene</span>
+                <input id="scene-search" type="search" placeholder="Tìm Scene...">
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Scene</th><th class="numeric">Tổng ID</th><th class="numeric">A hoàn tất+</th>
+                    <th class="numeric">C hoàn tất+</th><th class="numeric">SC hoàn tất</th>
+                    <th class="numeric">PASS</th><th>Cập nhật</th>
+                  </tr>
+                </thead>
+                <tbody id="scene-list"></tbody>
+              </table>
+              <p id="scene-empty" class="empty-state" hidden>Không tìm thấy Scene phù hợp.</p>
+            </div>
+          </section>
+
+          <section class="panel details-panel">
+            <div class="panel-heading">
+              <div>
+                <h2 id="detail-title">Chi tiết trạng thái</h2>
+                <p id="detail-subtitle">Chọn Scene trong danh sách phía trên.</p>
+                <p class="hint">Số tag là số object của từng lớp trên toàn bộ frame theo ID. Hàng tổng tính theo các ID đang hiển thị; “—” nghĩa là Scene chưa có dữ liệu thống kê tag.</p>
+              </div>
+              <label class="search">
+                <span class="sr-only">Tìm ID</span>
+                <input id="id-search" type="search" placeholder="Tìm ID...">
+              </label>
+            </div>
+            <p id="detail-error" class="notice notice-error" role="alert" hidden></p>
+            <div class="table-wrap">
+              <table>
+                <thead id="status-head"></thead>
+                <tbody id="status-list"></tbody>
+              </table>
+              <p id="status-empty" class="empty-state">Chọn Scene để xem chi tiết trạng thái.</p>
+            </div>
+          </section>
+        </section>
+        <section id="account-view" class="tab-panel" role="tabpanel" aria-labelledby="tab-accounts" hidden>
+          <div class="account-toolbar panel">
+            <div>
+              <h2>Thống kê theo Account</h2>
+              <p>Đếm các mốc A, C, SC hoàn tất theo ngày xác nhận và account ghi trong file trạng thái.</p>
+            </div>
+            <label class="date-filter">
+              <span>Ngày thống kê</span>
+              <input id="account-date" type="date">
+            </label>
+          </div>
+          <p class="hint">ID thiếu account nhưng có ngày xác nhận được gom vào “Không rõ account”. Mỗi lượt hoàn tất là một mốc A, C hoặc SC; một ID có thể có nhiều mốc. Thống kê dựa trên mốc hiện lưu, không phải lịch sử mọi lần đổi trạng thái.</p>
+          <p id="account-error" class="notice notice-error" role="alert" hidden></p>
+
+          <section class="summary-grid account-summary-grid" aria-label="Tổng quan theo Account">
+            <article class="summary-card"><span class="summary-label">Account có hoạt động</span><strong id="account-total-accounts">—</strong></article>
+            <article class="summary-card"><span class="summary-label">Scene có hoạt động</span><strong id="account-total-scenes">—</strong></article>
+            <article class="summary-card"><span class="summary-label">ID duy nhất</span><strong id="account-total-ids">—</strong></article>
+            <article class="summary-card"><span class="summary-label">Tổng lượt hoàn tất</span><strong id="account-total-confirmations">—</strong></article>
+            <article class="summary-card"><span class="summary-label">A hoàn tất</span><strong id="account-total-a">—</strong></article>
+            <article class="summary-card"><span class="summary-label">C hoàn tất</span><strong id="account-total-c">—</strong></article>
+            <article class="summary-card"><span class="summary-label">SC hoàn tất</span><strong id="account-total-sc">—</strong></article>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Số lượng theo Account</h2>
+                <p>Chọn một account để lọc danh sách ID bên dưới.</p>
+              </div>
+              <label class="search">
+                <span class="sr-only">Tìm Account</span>
+                <input id="account-search" type="search" placeholder="Tìm Account...">
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Account</th><th class="numeric">A</th><th class="numeric">C</th>
+                    <th class="numeric">SC</th><th class="numeric">Lượt hoàn tất</th>
+                    <th class="numeric">ID duy nhất</th><th class="numeric">Scene</th>
+                  </tr>
+                </thead>
+                <tbody id="account-list"></tbody>
+              </table>
+              <p id="account-empty" class="empty-state" hidden>Không có lượt hoàn tất trong ngày này.</p>
+            </div>
+          </section>
+
+          <section class="panel details-panel">
+            <div class="panel-heading">
+              <div>
+                <h2 id="activity-title">Chi tiết ID đã hoàn tất</h2>
+                <p id="activity-subtitle">Chọn account để lọc, hoặc xem tất cả account.</p>
+              </div>
+              <div class="detail-tools">
+                <button id="clear-account-filter" class="button button-secondary" type="button" hidden>Tất cả account</button>
+                <label class="search">
+                  <span class="sr-only">Tìm ID hoặc Scene</span>
+                  <input id="activity-search" type="search" placeholder="Tìm ID hoặc Scene...">
+                </label>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Account</th><th>Scene</th><th>ID</th><th>Giai đoạn</th><th>Ngày xác nhận</th></tr>
+                </thead>
+                <tbody id="activity-list"></tbody>
+              </table>
+              <p id="activity-empty" class="empty-state">Chọn ngày để tải thống kê.</p>
+            </div>
+          </section>
+        </section>
+      </div>
+    </div>
+    <footer>Chế độ chỉ xem · Dữ liệu lấy từ các file trong workspace/scene_status</footer>
+  </main>
+  <script src="/app-lifetime.js" defer></script>
+  <script src="/status-manager.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "language": "vi",
+  "qa_hide_ai": false,
+  "qa_show_reviewed": true,
+  "qa_compact": true,
+  "subview_width": 517,
+  "subview_rows": [
+    321,
+    189,
+    254
+  ],
+  "show_range": false,
+  "show_interpolation": true,
+  "color_mode": "rgb",
+  "intensity_mode": false,
+  "brightness": 100,
+  "subview_color_mode": "linked",
+  "subview_point_color": "#00ff00",
+  "height_threshold": 0.0,
+  "single_color": "#586bff",
+  "range70_groups": [
+    "occ"
+  ],
+  "range100_groups": [
+    "lights",
+    "signs"
+  ],
+  "warn_empty": true,
+  "empty_groups": [
+    "cyclist",
+    "people",
+    "occ",
+    "vehicles",
+    "motorcycles",
+    "lights",
+    "signs"
+  ],
+  "range_radii": [
+    70,
+    100
+  ],
+  "annotation_locked_classes": []
+}
