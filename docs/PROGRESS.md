@@ -42,4 +42,16 @@
 - Cert công ty chưa được cung cấp: VM hiện giữ cert self-signed CN=192.168.249.75 đã khớp key.
 - UI runtime đã sửa 2 undeclared branding config; build và deploy thành công; Playwright xác nhận
   `/auth/login` không còn page error, login `itadmin` thành công và redirect `/tasks`.
-  Chưa commit theo yêu cầu.
+  **Grafana chunk 403 đã được khắc phục**: nguyên nhân là `passHostHeader: false` trong service grafana
+  gây Traefik gửi Host=`grafana:3000` tới container; Grafana 13.x áp dụng CSRF Origin check cho request
+  có session cookie, so sánh Origin (`192.168.249.75`) với Host; không khớp → 403. Thay đổi
+  `passHostHeader: true`, Grafana nhận đúng Host = 192.168.249.75 → khớp Origin → trang tải hoàn tất.
+  (Cũng đã thêm `GF_SECURITY_CSRF_TRUSTED_ORIGINS` như biện pháp dự phòng). Playwright flow CVAT login → 
+  Grafana login → dashboard thành công, không còn `?chunkNotFound=true` hay 403 static chunk.
+
+## H2 Hoàn tất ✓
+
+Ngày: 2026-12-30 — Tất cả hạng mục H2 đã xong, khả năng dùng sản phẩm được xác nhận bằng Playwright.
+- CVAT login → Tasks: ✓
+- CVAT login → Analytics → Grafana dashboard: ✓
+- Webhook Live 404 không ảnh hưởng (thiếu ClickHouse gRPC).

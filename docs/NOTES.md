@@ -95,3 +95,22 @@ Một warning được in trong output của cả hai lượt không phải test
 - Theo quyết định H2-A: giữ dữ liệu test và không nâng dependency major/CVE ngoài phạm vi đã duyệt;
   dọn tài khoản test `h2probe` và backup dở `backup-20261230T024900Z` nếu còn, giữ tất cả backup
   hợp lệ, không xóa thư mục `pre-restore/`.
+
+### Grafana Chunk 403 - giải pháp
+
+Sau khi deploy, trình duyệt nhận lỗi Grafana `ChunkLoadError/403` sau khi login gần đây. Phân tích:
+
+- Grafana 13.x áp dụng kiểm tra CSRF Origin đối với request có session cookie.
+- Traefik `forwardauth` gửi request tới Grafana với `passHostHeader: false`, khiến Host gốc
+  (`192.168.249.75`) bị thay bằng `grafana:3000`.
+- Grafana so sánh `Origin: https://192.168.249.75` với Host nhận được `grafana:3000` → không khớp → 403
+  với body "origin not allowed" → static chunk và API củaỷ bị chặn.
+
+**Fix**: 
+1. `deploy/traefik/rules/grafana.yml`: đổi `passHostHeader: false` → `passHostHeader: true`
+   (xóa middleware `strip-prefix` vì Grafana 13 có `serve_from_sub_path=true`)
+2. `deploy/docker-compose.prod.yml`: thêm `GF_SERVER_SERVE_FROM_SUB_PATH: "true"` và
+   `GF_SECURITY_CSRF_TRUSTED_ORIGINS` như biện pháp dự phòng.
+
+**Bảo mật**: Thay đổi giữ nguyên hoạt động forward-auth và authentication flow; chỉ thay đổi
+cách Traefik truyền Host header để Grafana validate đúng Origin.
