@@ -205,7 +205,7 @@ class ServerViewSet(viewsets.ViewSet):
 
     @staticmethod
     @extend_schema(
-        summary="Get basic CVAT information",
+        summary="Get basic platform information",
         responses={
             "200": AboutSerializer,
         },
@@ -220,15 +220,13 @@ class ServerViewSet(viewsets.ViewSet):
         from cvat import __version__ as cvat_version
 
         about = {
-            "name": "Computer Vision Annotation Tool",
+            "name": "BRYCEN ANNOTATION",
             "subtitle": settings.ABOUT_INFO["subtitle"],
-            "description": "CVAT is completely re-designed and re-implemented "
-            + "version of Video Annotation Tool from Irvine, California "
-            + "tool. It is free, online, interactive video and image annotation "
-            + "tool for computer vision. It is being used by our team to "
-            + "annotate million of objects with different properties. Many UI "
-            + "and UX decisions are based on feedbacks from professional data "
-            + "annotation team.",
+            "description": "BRYCEN ANNOTATION is a web-based data annotation "
+            + "platform for images, videos and 3D point clouds. It is based "
+            + "on CVAT (MIT license) and is used by the company's data "
+            + "annotation teams to create training datasets for machine "
+            + "learning models.",
             "version": cvat_version,
             "logo_url": request.build_absolute_uri(
                 storages["staticfiles"].url(settings.LOGO_FILENAME)

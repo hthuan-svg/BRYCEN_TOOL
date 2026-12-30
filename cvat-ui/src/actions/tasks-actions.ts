@@ -304,7 +304,7 @@ ThunkAction {
                     let helperMessage = '';
                     if (!message) {
                         if ([RQStatus.QUEUED, RQStatus.STARTED].includes(status)) {
-                            message = 'CVAT queued the task to import';
+                            message = 'The platform queued the task to import';
                             helperMessage = 'You may close the window.';
                         } else if (status === RQStatus.FAILED) {
                             message = 'Images processing failed';

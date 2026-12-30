@@ -23,7 +23,6 @@ import {
 
 import CVATTooltip from 'components/common/cvat-tooltip';
 import { getCore, CloudStorage } from 'cvat-core-wrapper';
-import config from 'config';
 import { RemoteFileType } from 'reducers';
 import { useIsMounted } from 'utils/hooks';
 
@@ -116,7 +115,6 @@ const updateRoot = (root: Node, prefix?: string): Node => {
 };
 
 function RemoteBrowser(props: Props): JSX.Element {
-    const { SHARE_MOUNT_GUIDE_URL } = config;
     const {
         resource, manifestPath, defaultPrefix, onSelectFiles,
     } = props;
@@ -331,10 +329,8 @@ function RemoteBrowser(props: Props): JSX.Element {
                 <Empty />
                 <Paragraph className='cvat-remote-browser-empty'>
                     Please, be sure you had
-                    <Text strong>
-                        <a target='_blank' rel='noopener noreferrer' href={SHARE_MOUNT_GUIDE_URL}> mounted </a>
-                    </Text>
-                    share before you built CVAT and the shared storage contains files
+                    <Text strong> mounted </Text>
+                    share before you built the platform and the shared storage contains files
                 </Paragraph>
             </>
         );

@@ -1,16 +1,14 @@
 openapi: 3.0.3
 info:
-  title: CVAT REST API
+  title: BRYCEN ANNOTATION REST API
   version: 2.87.0
-  description: REST API for Computer Vision Annotation Tool (CVAT)
-  termsOfService: https://www.google.com/policies/terms/
+  description: REST API for BRYCEN ANNOTATION, a web-based data annotation platform based on CVAT (MIT).
   contact:
-    name: CVAT.ai team
-    url: https://github.com/cvat-ai/cvat
-    email: support@cvat.ai
+    name: BRYCEN ANNOTATION team
+    email: bpovn_leader@brycen.com.vn
   license:
     name: MIT License
-    url: https://en.wikipedia.org/wiki/MIT_License
+    url: https://opensource.org/licenses/MIT
 paths:
   /api/assets:
     post:

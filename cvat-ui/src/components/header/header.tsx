@@ -14,7 +14,6 @@ import {
     InfoCircleOutlined,
     LoadingOutlined,
     LogoutOutlined,
-    GithubOutlined,
     QuestionCircleOutlined,
     CaretDownOutlined,
     ControlOutlined,
@@ -177,10 +176,6 @@ function HeaderComponent(props: Props): JSX.Element {
         openSelectOrganizationModal,
     } = props;
 
-    const {
-        CHANGELOG_URL, LICENSE_URL, GITHUB_URL, GUIDE_URL, DISCORD_URL,
-    } = config;
-
     const isMounted = useIsMounted();
 
     useEffect(() => {
@@ -210,26 +205,11 @@ function HeaderComponent(props: Props): JSX.Element {
     const aboutPlugins = usePlugins((state: CombinedState) => state.plugins.components.about.links.items, props);
     const aboutLinks: [JSX.Element, number][] = [];
     aboutLinks.push([(
-        <Col key='changelog'>
-            <a href={CHANGELOG_URL} target='_blank' rel='noopener noreferrer'>
-                What&apos;s new?
-            </a>
-        </Col>
-    ), 0]);
-    aboutLinks.push([(
         <Col key='license'>
-            <a href={LICENSE_URL} target='_blank' rel='noopener noreferrer'>
-                MIT License
-            </a>
+            {/* Branding: license text only, no external link */}
+            <Text type='secondary'>© BRYCEN ANNOTATION. Nền tảng dựa trên CVAT (MIT).</Text>
         </Col>
     ), 10]);
-    aboutLinks.push([(
-        <Col key='discord'>
-            <a href={DISCORD_URL} target='_blank' rel='noopener noreferrer'>
-                Find us on Discord
-            </a>
-        </Col>
-    ), 20]);
 
     aboutLinks.push(...aboutPlugins.map(({ component: Component, weight }, index: number) => (
         [<Component key={index} targetProps={props} />, weight] as [JSX.Element, number]
@@ -501,29 +481,15 @@ function HeaderComponent(props: Props): JSX.Element {
                             shortcutsModalVisible || props.changePasswordDialogShown}
                     />
                 )}
-                <CVATTooltip overlay='Click to open repository'>
-                    <Button
-                        icon={<GithubOutlined />}
-                        size='large'
-                        className='cvat-open-repository-button cvat-header-button'
-                        type='link'
-                        href={GITHUB_URL}
-                        onClick={(event: React.MouseEvent): void => {
-                            event.preventDefault();
-                            window.open(GITHUB_URL, '_blank');
-                        }}
-                    />
-                </CVATTooltip>
-                <CVATTooltip overlay='Click to open guide'>
+                <CVATTooltip overlay='Open API documentation'>
                     <Button
                         icon={<QuestionCircleOutlined />}
                         size='large'
                         className='cvat-open-guide-button cvat-header-button'
                         type='link'
-                        href={GUIDE_URL}
                         onClick={(event: React.MouseEvent): void => {
                             event.preventDefault();
-                            window.open(GUIDE_URL, '_blank');
+                            window.open('/api/swagger/', '_blank');
                         }}
                     />
                 </CVATTooltip>

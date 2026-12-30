@@ -66,7 +66,7 @@ export default function AnnouncementCarousel({ items, newKeys }: {
         return (
             <div className='cvat-updates-media-placeholder' aria-hidden='true'>
                 <NotificationOutlined />
-                <span>CVAT</span>
+                <span>Platform updates</span>
             </div>
         );
     };

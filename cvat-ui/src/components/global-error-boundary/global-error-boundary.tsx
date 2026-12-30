@@ -16,7 +16,6 @@ import { ThunkDispatch } from 'utils/redux';
 import { resetAfterErrorAsync } from 'actions/boundaries-actions';
 import { CombinedState } from 'reducers';
 import { logError } from 'cvat-logger';
-import config from 'config';
 
 interface OwnProps {
     children: JSX.Element;
@@ -137,14 +136,13 @@ class GlobalErrorBoundary extends React.PureComponent<Props, State> {
                             </Paragraph>
                             <ul>
                                 <li>
-                                    Notify an administrator or submit the issue directly on
-                                    <a href={config.GITHUB_URL}> GitHub. </a>
+                                    Notify an administrator.
                                     Please, provide also:
                                     <ul>
                                         <li>Full error message above</li>
                                         <li>Steps to reproduce the issue</li>
                                         <li>Your operating system and browser version</li>
-                                        <li>CVAT version</li>
+                                        <li>Platform version</li>
                                         <ul>
                                             <li>
                                                 <Text strong>Server: </Text>

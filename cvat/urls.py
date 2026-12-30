@@ -22,6 +22,11 @@ from django.apps import apps
 from django.contrib import admin
 from django.urls import include, path
 
+# Branding: company branding for the Django admin pages.
+admin.site.site_header = "BRYCEN ANNOTATION administration"
+admin.site.site_title = "BRYCEN ANNOTATION"
+admin.site.index_title = "Site administration"
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("cvat.apps.engine.urls")),

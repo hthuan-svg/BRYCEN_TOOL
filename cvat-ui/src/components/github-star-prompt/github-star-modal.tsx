@@ -56,13 +56,13 @@ function GitHubStarModal(props: Props): JSX.Element {
                     <Title level={1} className='cvat-github-star-modal-title'>
                         Like labeling
                         <br />
-                        with <span>CVAT?</span>
+                        with <span>the platform?</span>
                     </Title>
                     <Title level={3} className='cvat-github-star-modal-subtitle'>
                         Help others find it too. <StarFilled />
                     </Title>
                     <Paragraph className='cvat-github-star-modal-text'>
-                        Your GitHub star helps more people discover CVAT.
+                        Your GitHub star helps more people discover the platform.
                     </Paragraph>
                     <div className='cvat-github-star-modal-actions'>
                         <Button
@@ -75,7 +75,7 @@ function GitHubStarModal(props: Props): JSX.Element {
                                 onClose();
                             }}
                         >
-                            Star CVAT on GitHub
+                            Star the platform on GitHub
                         </Button>
                         <Button
                             type='link'

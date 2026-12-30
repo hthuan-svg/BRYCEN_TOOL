@@ -8,12 +8,14 @@ from datetime import timedelta
 from attr.converters import to_bool
 
 GITHUB_STAR_PROMPT_COOLDOWN = timedelta(days=30)
-GITHUB_STAR_PROMPT_POLICY = "cvat.apps.growth.policies.EnabledGitHubStarPromptPolicy"
+# Branding: the company build does not promote the upstream GitHub project.
+GITHUB_STAR_PROMPT_POLICY = "cvat.apps.growth.policies.DisabledGitHubStarPromptPolicy"
 
 # Content is fetched from the docs site at runtime.
 # Publishing new content does not require redeploying CVAT.
+# Branding: external news source is disabled by default in the company build.
 CVAT_NEWS_ENABLED = to_bool(os.getenv("CVAT_NEWS_ENABLED", False))
-CVAT_NEWS_SOURCE_URL = os.getenv("CVAT_NEWS_SOURCE_URL", "https://docs.cvat.ai/")
+CVAT_NEWS_SOURCE_URL = os.getenv("CVAT_NEWS_SOURCE_URL", "")
 CVAT_NEWS_CACHE_TTL = int(os.getenv("CVAT_NEWS_CACHE_TTL", "900"))
 # Deployments supply the identifier used to match content audience metadata.
 CVAT_NEWS_EDITION = os.getenv("CVAT_NEWS_EDITION", "community")

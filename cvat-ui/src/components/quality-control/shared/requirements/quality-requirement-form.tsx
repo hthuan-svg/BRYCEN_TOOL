@@ -16,7 +16,6 @@ import Select from 'antd/lib/select';
 import Space from 'antd/lib/space';
 import Text from 'antd/lib/typography/Text';
 import CVATTooltip from 'components/common/cvat-tooltip';
-import config from 'config';
 import { QualityRequirement } from 'cvat-core-wrapper';
 import {
     QualityRequirementAnnotationType, QualityRequirementPointSizeBase, QualityRequirementSimilarityMetric,
@@ -63,9 +62,6 @@ const targetMetricTooltip = (
         <div>Micro calculates one score from all annotations.</div>
         <div>Macro mean averages the scores of active labels.</div>
         <div>Worst label uses the lowest active-label score.</div>
-        <a href={config.QUALITY_TARGET_METRICS_GUIDE_URL} target='_blank' rel='noopener noreferrer'>
-            View metric formulas in the documentation
-        </a>
     </div>
 );
 

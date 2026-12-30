@@ -5,21 +5,8 @@
 
 const NO_BREAK_SPACE = '\u00a0';
 const UNDEFINED_ATTRIBUTE_VALUE = '__undefined__';
-const CHANGELOG_URL = 'https://github.com/cvat-ai/cvat/blob/develop/CHANGELOG.md';
-const LICENSE_URL = 'https://github.com/cvat-ai/cvat/blob/develop/LICENSE';
-const DISCORD_URL = 'https://discord.gg/fNR3eXfk6C';
-const GITHUB_URL = 'https://github.com/cvat-ai/cvat';
-const GITHUB_IMAGE_URL = 'https://github.com/cvat-ai/cvat/raw/develop/site/content/en/images/cvat.jpg';
-const GUIDE_URL = 'https://docs.cvat.ai/docs';
-const QUALITY_TARGET_METRICS_GUIDE_URL =
-    `${GUIDE_URL}/qa-analytics/auto-qa/#quality-target-metrics`;
-const UPGRADE_GUIDE_URL = 'https://docs.cvat.ai/docs/administration/advanced/upgrade_guide';
-const SHARE_MOUNT_GUIDE_URL =
-    'https://docs.cvat.ai/docs/administration/basics/installation/#share-path';
-const NUCLIO_GUIDE =
-    'https://docs.cvat.ai//docs/administration/advanced/installation_automatic_annotation/';
-const FILTERS_GUIDE_URL = 'https://docs.cvat.ai/docs/manual/advanced/filter/';
-const DATASET_MANIFEST_GUIDE_URL = 'https://docs.cvat.ai/docs/manual/advanced/dataset_manifest/';
+// Branding: external service URLs (docs/changelog/discord/github) are removed
+// from the company build. Add internal URLs here when they are available.
 const CANVAS_BACKGROUND_COLORS = ['#ffffff', '#f1f1f1', '#e5e5e5', '#d8d8d8', '#CCCCCC', '#B3B3B3', '#999999'];
 const NEW_LABEL_COLOR = '#b3b3b3';
 const LATEST_COMMENTS_SHOWN_QUICK_ISSUE = 3;
@@ -31,7 +18,6 @@ const CANVAS_WORKSPACE_COLS = 12;
 const CANVAS_WORKSPACE_MARGIN = 8;
 const CANVAS_WORKSPACE_DEFAULT_CONTEXT_HEIGHT = 4;
 const CANVAS_WORKSPACE_PADDING = CANVAS_WORKSPACE_MARGIN / 2;
-const OUTSIDE_PIC_URL = 'https://docs.cvat.ai/images/image019.jpg';
 const DEFAULT_AWS_REGIONS: string[][] = [
     ['us-east-1', 'US East (N. Virginia)'],
     ['us-east-2', 'US East (Ohio)'],
@@ -125,11 +111,11 @@ const BLACKLISTED_GO_BACK_PATHS = [
 ];
 
 const PAID_PLACEHOLDER_CONFIG = {
-    url: 'https://www.cvat.ai/pricing/cloud',
+    url: null as string | null,
     features: {
         qualityControl:
         'The Quality Control feature enables effortless evaluation of annotation quality by creating' +
-        ' a Ground Truth job that works as benchmark. CVAT automatically compares all task-related jobs' +
+        ' a Ground Truth job that works as benchmark. The platform automatically compares all task-related jobs' +
         ' to this benchmark, calculating annotation precision to ensure high-quality results.',
         analyticsReport:
         'The Analytics Report feature provides comprehensive insights into your resource, including key metrics like' +
@@ -143,26 +129,14 @@ const PAID_PLACEHOLDER_CONFIG = {
 export default {
     UNDEFINED_ATTRIBUTE_VALUE,
     NO_BREAK_SPACE,
-    CHANGELOG_URL,
-    LICENSE_URL,
-    DISCORD_URL,
-    GITHUB_URL,
-    GITHUB_IMAGE_URL,
-    GUIDE_URL,
-    QUALITY_TARGET_METRICS_GUIDE_URL,
-    UPGRADE_GUIDE_URL,
-    SHARE_MOUNT_GUIDE_URL,
     CANVAS_BACKGROUND_COLORS,
     NEW_LABEL_COLOR,
-    NUCLIO_GUIDE,
-    FILTERS_GUIDE_URL,
     LATEST_COMMENTS_SHOWN_QUICK_ISSUE,
     QUICK_ISSUE_INCORRECT_POSITION_TEXT,
     QUICK_ISSUE_INCORRECT_ATTRIBUTE_TEXT,
     DEFAULT_PROJECT_SUBSETS,
     DEFAULT_AWS_REGIONS,
     DEFAULT_GOOGLE_CLOUD_STORAGE_LOCATIONS,
-    OUTSIDE_PIC_URL,
     DATASET_MANIFEST_GUIDE_URL,
     HEALTH_CHECK_RETRIES,
     HEALTH_CHECK_PERIOD,

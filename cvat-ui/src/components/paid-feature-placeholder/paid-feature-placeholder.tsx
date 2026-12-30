@@ -45,21 +45,24 @@ function PaidFeaturePlaceholder(props: Readonly<Props>): JSX.Element | null {
                             </Col>
                         </Row>
                     </Col>
-                    <Col span={24}>
-                        <Row justify='center'>
-                            <Col className='cvat-paid-feature-placeholder-pricing'>
-                                <Button
-                                    type='primary'
-                                    onClick={(event: React.MouseEvent): void => {
-                                        event.preventDefault();
-                                        window.open(url, '_blank');
-                                    }}
-                                >
-                                    Check pricing
-                                </Button>
-                            </Col>
-                        </Row>
-                    </Col>
+                    {/* Branding: no external pricing page in the company build */}
+                    {url && (
+                        <Col span={24}>
+                            <Row justify='center'>
+                                <Col className='cvat-paid-feature-placeholder-pricing'>
+                                    <Button
+                                        type='primary'
+                                        onClick={(event: React.MouseEvent): void => {
+                                            event.preventDefault();
+                                            window.open(url, '_blank');
+                                        }}
+                                    >
+                                        Check pricing
+                                    </Button>
+                                </Col>
+                            </Row>
+                        </Col>
+                    )}
                 </Row>
             </Card>
         </div>

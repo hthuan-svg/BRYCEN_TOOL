@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useEffect } from 'react';
-import { DeleteOutlined, PlusCircleOutlined, QuestionCircleOutlined } from '@ant-design/icons';
+import { DeleteOutlined, PlusCircleOutlined } from '@ant-design/icons';
 import Button from 'antd/lib/button';
 import Col from 'antd/lib/col';
 import Form from 'antd/lib/form';
@@ -12,8 +12,6 @@ import { FormListFieldData, FormListOperation } from 'antd/lib/form/FormList';
 import Input from 'antd/lib/input';
 import Row from 'antd/lib/row';
 import Alert from 'antd/lib/alert';
-import Tooltip from 'antd/lib/tooltip';
-import config from 'config';
 
 interface Props {
     form: any;
@@ -23,7 +21,6 @@ interface Props {
 
 export default function ManifestsManager(props: Props): JSX.Element {
     const { form, manifestNames, setManifestNames } = props;
-    const { DATASET_MANIFEST_GUIDE_URL } = config;
 
     const updateManifestFields = (): void => {
         const newManifestFormItems = manifestNames.map((name, idx) => ({
@@ -58,19 +55,7 @@ export default function ManifestsManager(props: Props): JSX.Element {
             <Form.Item
                 className='cvat-manifests-manager-form-item'
                 label={(
-                    <>
-                        Manifests
-                        <Tooltip title='Click to open guide'>
-                            <Button
-                                type='link'
-                                target='_blank'
-                                className='cvat-cloud-storage-help-button'
-                                href={DATASET_MANIFEST_GUIDE_URL}
-                            >
-                                <QuestionCircleOutlined />
-                            </Button>
-                        </Tooltip>
-                    </>
+                    <>Manifests</>
                 )}
             />
             <Form.List

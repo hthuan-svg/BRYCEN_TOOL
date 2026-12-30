@@ -8,8 +8,6 @@ import Text from 'antd/lib/typography/Text';
 import { Row, Col } from 'antd/lib/grid';
 import Empty from 'antd/lib/empty';
 
-import config from 'config';
-
 interface Props {
     notFound?: boolean;
 }
@@ -36,8 +34,7 @@ export default function EmptyListComponent(props: Readonly<Props>): JSX.Element 
                             </Row>
                             <Row justify='center' align='middle'>
                                 <Col>
-                                    <Text type='secondary'>deploy a model with </Text>
-                                    <a href={`${config.NUCLIO_GUIDE}`}>nuclio</a>
+                                    <Text type='secondary'>deploy a model with Nuclio</Text>
                                 </Col>
                             </Row>
                         </div>

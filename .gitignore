@@ -50,6 +50,11 @@ yarn-error.log*
 /site/.hugo_build.lock
 /site/assets/sdk-examples/
 
+# H2 production deployment runtime files (secrets, certs, backups)
+/deploy/.env
+/deploy/certs/
+/deploy/backups/
+
 # Ignore all the installed packages
 node_modules
 /*env*/

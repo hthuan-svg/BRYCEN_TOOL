@@ -14,13 +14,13 @@ export default function ReleaseSummary({ release, isNew = false }: {
     const highlights = release.highlights?.length ? release.highlights : [release.description];
 
     return (
-        <section className='cvat-updates-release-panel' aria-label={`Release notes for CVAT ${release.version}`}>
+        <section className='cvat-updates-release-panel' aria-label={`Release notes for the platform ${release.version}`}>
             <a
                 className='cvat-updates-release'
                 href={release.url}
                 target='_blank'
                 rel='noopener noreferrer'
-                aria-label={`Read full release notes for CVAT ${release.version}`}
+                aria-label={`Read full release notes for the platform ${release.version}`}
                 draggable={false}
                 onClick={(event) => {
                     const selection = window.getSelection();
@@ -35,7 +35,7 @@ export default function ReleaseSummary({ release, isNew = false }: {
                         <Typography.Text className='cvat-updates-eyebrow'>Release notes</Typography.Text>
                         {isNew && <Typography.Text className='cvat-updates-new-badge'>New release</Typography.Text>}
                     </div>
-                    <Typography.Title level={2}>CVAT v.{release.version}</Typography.Title>
+                    <Typography.Title level={2}>Platform v.{release.version}</Typography.Title>
                     <Typography.Text>
                         <time dateTime={release.publishedAt}>
                             {new Date(release.publishedAt).toLocaleDateString(undefined, {

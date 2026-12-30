@@ -21,7 +21,6 @@ import Switch from 'antd/lib/switch';
 import Table from 'antd/lib/table';
 import QuestionCircleOutlined from '@ant-design/icons/lib/icons/QuestionCircleOutlined';
 
-import config from 'config';
 import { createAction, ActionUnion, shallowEqual } from 'utils/redux';
 import { getCVATStore } from 'cvat-store';
 import {
@@ -411,15 +410,7 @@ function AnnotationsActionsModalContent(props: Props): JSX.Element {
                             ) : (
                                 <div>
                                     <Text>Actions allow executing certain algorithms on </Text>
-                                    <Text strong>
-                                        <a
-                                            target='_blank'
-                                            rel='noopener noreferrer'
-                                            href={config.FILTERS_GUIDE_URL}
-                                        >
-                                            filtered
-                                        </a>
-                                    </Text>
+                                    <Text strong>filtered</Text>
                                     <Text> annotations. </Text>
                                 </div>
                             )

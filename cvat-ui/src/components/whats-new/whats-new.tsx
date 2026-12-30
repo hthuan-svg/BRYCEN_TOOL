@@ -228,7 +228,7 @@ export default function WhatsNew(props: Props): JSX.Element {
                 <Modal
                     className='cvat-release-notes-modal cvat-updates-overview-modal'
                     style={WHATS_NEW_STYLE}
-                    title={<span className='cvat-updates-title'><NotificationOutlined /> What’s New in CVAT</span>}
+                    title={<span className='cvat-updates-title'><NotificationOutlined /> What’s New</span>}
                     open={open}
                     centered
                     width={1040}

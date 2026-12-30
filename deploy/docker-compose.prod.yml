@@ -1,0 +1,338 @@
+# Production overlay for BRYCEN ANNOTATION (CVAT 2.87.0 base).
+# Usage: deploy/compose.sh up -d --build
+# Required values live in deploy/.env (created by deploy/init-secrets.sh).
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "50m"
+    max-file: "5"
+
+x-app-env: &app-env
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in deploy/.env}
+  ALLOWED_HOSTS: ${ALLOWED_HOSTS:?set ALLOWED_HOSTS in deploy/.env}
+  CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:?set CSRF_TRUSTED_ORIGINS in deploy/.env}
+  CVAT_HOST: ${CVAT_HOST:?set CVAT_HOST in deploy/.env}
+  CVAT_BASE_URL: ${CVAT_BASE_URL:?set CVAT_BASE_URL in deploy/.env}
+  CVAT_POSTGRES_PASSWORD: ${CVAT_POSTGRES_PASSWORD:?set CVAT_POSTGRES_PASSWORD in deploy/.env}
+  CVAT_REDIS_INMEM_PASSWORD: ${CVAT_REDIS_INMEM_PASSWORD:?set CVAT_REDIS_INMEM_PASSWORD in deploy/.env}
+  CVAT_REDIS_ONDISK_PASSWORD: ${CVAT_REDIS_ONDISK_PASSWORD:?set CVAT_REDIS_ONDISK_PASSWORD in deploy/.env}
+  CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?set CLICKHOUSE_PASSWORD in deploy/.env}
+
+x-clickhouse-env: &clickhouse-env
+  CLICKHOUSE_USER: ${CLICKHOUSE_USER:-user}
+  CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?set CLICKHOUSE_PASSWORD in deploy/.env}
+
+x-backend-deps: &backend-deps
+  cvat_redis_inmem:
+    condition: service_healthy
+  cvat_redis_ondisk:
+    condition: service_healthy
+  cvat_db:
+    condition: service_healthy
+  cvat_clickhouse:
+    condition: service_healthy
+
+x-app-common: &app-common
+  restart: unless-stopped
+  logging: *default-logging
+
+services:
+  cvat_db:
+    image: postgres:15.20-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_DB: cvat
+      POSTGRES_PASSWORD: ${CVAT_POSTGRES_PASSWORD:?set CVAT_POSTGRES_PASSWORD in deploy/.env}
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4g
+
+  cvat_redis_inmem:
+    image: redis:7.2.17-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
+    restart: unless-stopped
+    environment:
+      CVAT_REDIS_INMEM_PASSWORD: ${CVAT_REDIS_INMEM_PASSWORD:?set CVAT_REDIS_INMEM_PASSWORD in deploy/.env}
+    command: !override
+      - sh
+      - -c
+      - exec redis-server --save 60 100 --appendonly yes --requirepass "$$CVAT_REDIS_INMEM_PASSWORD"
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$CVAT_REDIS_INMEM_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 1g
+
+  cvat_redis_ondisk:
+    image: apache/kvrocks:2.17.0@sha256:a1e99b3653fb900d5a17b80a9487f74079edc6d5e9b70e3103c01cbfc0d5146a
+    restart: unless-stopped
+    environment:
+      CVAT_REDIS_ONDISK_PASSWORD: ${CVAT_REDIS_ONDISK_PASSWORD:?set CVAT_REDIS_ONDISK_PASSWORD in deploy/.env}
+    entrypoint: !override ["sh", "-c"]
+    command: !override
+      - exec kvrocks -c /var/lib/kvrocks/kvrocks.conf --dir /var/lib/kvrocks --pidfile /var/run/kvrocks/kvrocks.pid --bind 0.0.0.0 --requirepass "$$CVAT_REDIS_ONDISK_PASSWORD" --compact-cron "0 3 * * *"
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -p 6666 --no-auth-warning -a \"$$CVAT_REDIS_ONDISK_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2g
+
+  cvat_server:
+    <<: *app-common
+    image: brycen/cvat-server:2.87.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+    depends_on:
+      <<: *backend-deps
+      cvat_opa:
+        condition: service_started
+    environment:
+      <<: [*app-env, *clickhouse-env]
+      DJANGO_MODWSGI_EXTRA_ARGS: ''
+      NUMPROCS: 2
+      CVAT_ANALYTICS: 1
+      CVAT_NEWS_ENABLED: "false"
+    labels:
+      traefik.http.routers.cvat.rule: Host(`${CVAT_HOST:?set CVAT_HOST in deploy/.env}`) && (PathPrefix(`/api/`) || PathPrefix(`/static/`) || PathPrefix(`/admin`) || PathPrefix(`/django-rq`))
+      traefik.http.routers.cvat.entrypoints: websecure
+      traefik.http.routers.cvat.tls: "true"
+      traefik.http.routers.cvat.middlewares: security-headers@file
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 6g
+
+  cvat_worker_utils:
+    <<: *app-common
+    image: brycen/cvat-server:2.87.0
+    depends_on: *backend-deps
+    environment:
+      <<: *app-env
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 1g
+
+  cvat_worker_import:
+    <<: *app-common
+    image: brycen/cvat-server:2.87.0
+    depends_on: *backend-deps
+    environment:
+      <<: *app-env
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 4g
+
+  cvat_worker_export:
+    <<: *app-common
+    image: brycen/cvat-server:2.87.0
+    depends_on: *backend-deps
+    environment:
+      <<: [*app-env, *clickhouse-env]
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 4g
+
+  cvat_worker_annotation:
+    <<: *app-common
+    image: brycen/cvat-server:2.87.0
+    depends_on: *backend-deps
+    environment:
+      <<: *app-env
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 4g
+
+  cvat_worker_webhooks:
+    <<: *app-common
+    image: brycen/cvat-server:2.87.0
+    depends_on: *backend-deps
+    environment:
+      <<: *app-env
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 1g
+
+  cvat_worker_quality_reports:
+    <<: *app-common
+    image: brycen/cvat-server:2.87.0
+    depends_on: *backend-deps
+    environment:
+      <<: *app-env
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 2g
+
+  cvat_worker_chunks:
+    <<: *app-common
+    image: brycen/cvat-server:2.87.0
+    depends_on: *backend-deps
+    environment:
+      <<: *app-env
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 4g
+
+  cvat_worker_consensus:
+    <<: *app-common
+    image: brycen/cvat-server:2.87.0
+    depends_on: *backend-deps
+    environment:
+      <<: *app-env
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 2g
+
+  cvat_ui:
+    image: brycen/cvat-ui:2.87.0
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+      args:
+        NODE_IMAGE: node:26.15.1-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
+        NGINX_IMAGE: nginx/nginx-unprivileged:1.31.11-alpine3.24-slim@sha256:cc3bcf44f7965b903393e26c316d84b253471d26e62a85cb9c99d27e6f5a547c
+    labels:
+      traefik.http.routers.cvat-ui.rule: Host(`${CVAT_HOST:?set CVAT_HOST in deploy/.env}`)
+      traefik.http.routers.cvat-ui.entrypoints: websecure
+      traefik.http.routers.cvat-ui.tls: "true"
+      traefik.http.routers.cvat-ui.middlewares: security-headers@file
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 256m
+
+  traefik:
+    image: traefik:v3.8@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09
+    restart: unless-stopped
+    ports: !override
+      - "80:80"
+      - "443:443"
+    environment:
+      TRAEFIK_ENTRYPOINTS_web_ADDRESS: ":80"
+      TRAEFIK_ENTRYPOINTS_web_HTTP_REDIRECTIONS_ENTRYPOINT_TO: websecure
+      TRAEFIK_ENTRYPOINTS_web_HTTP_REDIRECTIONS_ENTRYPOINT_SCHEME: https
+      TRAEFIK_ENTRYPOINTS_websecure_ADDRESS: ":443"
+    volumes: !override
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./deploy/traefik/rules:/etc/traefik/rules:ro
+      - ./deploy/certs:/certs:ro
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512m
+
+  cvat_opa:
+    image: openpolicyagent/opa:1.23.3@sha256:012b67c82077e3cefb3e461a619d76f02edc1ecac8bb6c5eb1488946ecf92b74
+    restart: unless-stopped
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512m
+
+  cvat_clickhouse:
+    image: clickhouse/clickhouse-server:23.11.5.29-alpine@sha256:3384de830ee3ff74f59fea0308c2a1276a5f2ec8369d2c409eaebdc46c91b929
+    restart: unless-stopped
+    environment:
+      <<: *clickhouse-env
+      CLICKHOUSE_DB: cvat
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: "8123"
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --user \"$$CLICKHOUSE_USER\" --password \"$$CLICKHOUSE_PASSWORD\" --query \"SELECT 1\" >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 4g
+
+  cvat_vector:
+    image: timberio/vector:0.64.0-alpine@sha256:27d3b143120b514d456d5bb0efbce544971321cbefe158c57995506fe45608c7
+    restart: unless-stopped
+    environment:
+      <<: *clickhouse-env
+      CLICKHOUSE_DB: cvat
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: "8123"
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 1g
+
+  cvat_grafana:
+    image: grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
+    restart: unless-stopped
+    environment:
+      <<: *clickhouse-env
+      CLICKHOUSE_DB: cvat
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: "8123"
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in deploy/.env}
+      GF_AUTH_BASIC_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_AUTH_DISABLE_LOGIN_FORM: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: https://${CVAT_HOST:?set CVAT_HOST in deploy/.env}/analytics
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 1g

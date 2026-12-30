@@ -234,6 +234,10 @@ module.exports = (env, argv = {}) => {
                         from: 'src/assets/*.{png,webp}',
                         to  : 'assets/[name][ext]',
                     },
+                    {
+                        from: 'src/assets/fonts/*',
+                        to  : 'assets/fonts/[name][ext]',
+                    },
                     ...pluginPaths.map(({ cwd }) => ({
                         from: path.join(cwd, 'assets/*.(onnx|js|png)'),
                         to  : 'assets/[name][ext]',

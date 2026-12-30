@@ -691,23 +691,23 @@ USE_X_FORWARDED_HOST = True
 # https://github.com/moggers87/django-sendfile2
 SENDFILE_ROOT = BASE_DIR
 
-CVAT_DOCS_URL = "https://docs.cvat.ai/docs/"
+# Branding: no public docs site yet; empty disables "Read more" links in the UI.
+CVAT_DOCS_URL = ""
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "CVAT REST API",
-    "DESCRIPTION": "REST API for Computer Vision Annotation Tool (CVAT)",
+    "TITLE": "BRYCEN ANNOTATION REST API",
+    "DESCRIPTION": "REST API for BRYCEN ANNOTATION, a web-based data annotation platform based on CVAT (MIT).",
     # Statically set schema version. May also be an empty string. When used together with
     # view versioning, will become '0.0.0 (v2)' for 'v2' versioned requests.
     # Set VERSION to None if only the request version should be rendered.
     "VERSION": API_VERSION,
     "CONTACT": {
-        "name": "CVAT.ai team",
-        "url": "https://github.com/cvat-ai/cvat",
-        "email": "support@cvat.ai",
+        "name": "BRYCEN ANNOTATION team",
+        "email": "bpovn_leader@brycen.com.vn",
     },
     "LICENSE": {
         "name": "MIT License",
-        "url": "https://en.wikipedia.org/wiki/MIT_License",
+        "url": "https://opensource.org/licenses/MIT",
     },
     "SERVE_PUBLIC": True,
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAuthenticated"],
@@ -719,11 +719,8 @@ SPECTACULAR_SETTINGS = {
         "filter": True,
         "showExtensions": True,
     },
-    "TOS": "https://www.google.com/policies/terms/",
-    "EXTERNAL_DOCS": {
-        "description": "CVAT documentation",
-        "url": CVAT_DOCS_URL,
-    },
+    # Branding: no public docs; omit EXTERNAL_DOCS and TOS links.
+    "TOS": None,
     # OTHER SETTINGS
     # https://drf-spectacular.readthedocs.io/en/latest/settings.html
     #
@@ -771,7 +768,8 @@ SPECTACULAR_SETTINGS = {
     "SCHEMA_PATH_PREFIX_TRIM": False,
     "GENERIC_ADDITIONAL_PROPERTIES": None,
     # https://github.com/tfranzel/drf-spectacular/issues/1543
-    "REDOC_DIST": "https://cdn.jsdelivr.net/npm/redoc@2",
+    # Branding: serve redoc assets locally instead of the public CDN.
+    "REDOC_DIST": "/static/redoc/redoc.standalone.js",
 }
 
 # set similar UI restrictions
@@ -859,10 +857,14 @@ CLOUD_DATA_DOWNLOADING_MAX_THREADS_NUMBER_PER_CPU = 4
 # Indicates the maximum number of days a file or directory is retained in the temporary directory
 TMP_FILE_OR_DIR_RETENTION_DAYS = 3
 
-LOGO_FILENAME = "logo.svg"
+# Branding: company logo served by the engine staticfiles storage.
+LOGO_FILENAME = "logo.png"
 ABOUT_INFO = {
-    "subtitle": "Open Data Annotation Platform",
+    "subtitle": "BRYCEN ANNOTATION - Data Annotation Platform",
 }
+
+# Branding: company contact email used for outgoing email (From header).
+DEFAULT_FROM_EMAIL = os.getenv("DJANGO_DEFAULT_FROM_EMAIL", "bpovn_leader@brycen.com.vn")
 
 if ONE_RUNNING_JOB_IN_QUEUE_PER_USER:
     PERIODIC_RQ_JOBS.append(

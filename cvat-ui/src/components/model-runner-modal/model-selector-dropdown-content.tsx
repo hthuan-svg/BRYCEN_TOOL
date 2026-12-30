@@ -14,9 +14,7 @@ export default function ModelSelectorDropdownContent({ children }: { children?: 
             {children}
             {children && <Divider style={{ margin: '4px 0' }} />}
             <a
-                href='https://docs.cvat.ai/docs/annotation/auto-annotation/ai-models/#native-functions'
-                target='_blank'
-                rel='noopener noreferrer'
+                href='/models'
                 className='cvat-model-selector-add-model'
             >
                 <PlusOutlined />
