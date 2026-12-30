@@ -84,3 +84,11 @@ Một warning được in trong output của cả hai lượt không phải test
   BRYCEN; login tạo cookie `Secure`/`HttpOnly`; PostgreSQL TCP từ chối mật khẩu sai/rỗng, redis
   và kvrocks trả `NOAUTH`, ClickHouse từ chối mật khẩu sai, Grafana từ chối `admin/admin`;
   `ALLOWED_HOSTS=*` và thiếu secret bị production settings từ chối.
+- Admin test `itadmin` được tạo bằng Django `createsuperuser`; password sinh ngẫu nhiên không
+  ghi vào repo/docs, lưu ngoài repo tại `/root/.cvat-itadmin-password` mode 600. Đây là tài
+  khoản vận hành VM, không phát hành credential qua kênh chat.
+- Backup cron chạy 02:30 hàng ngày bằng `/etc/crontab` root để truy cập Docker socket. Test
+  backup thật tạo `backup-20261230T040651Z`, checksum PostgreSQL/data/keys đều OK. Backup
+  dở trước đó không được xoá theo luật giữ dữ liệu.
+- Cert hiện tại là self-signed CN=192.168.249.75, cert/key khớp public key. Chưa có cert công
+  ty; không tự tạo thay thế mới vì SAN/issuer/private key do tổ chức cấp.

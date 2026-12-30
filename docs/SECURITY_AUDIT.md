@@ -4,7 +4,23 @@ Phạm vi: ảnh ứng dụng dựng từ source (`brycen/cvat-server:2.87.0`, `
 8 ảnh phụ thuộc đã pin theo digest trong `deploy/docker-compose.prod.yml`, thư viện Python
 trong `cvat/requirements/production.txt` và workspace JavaScript/Yarn.
 
-**Chưa thay đổi dependency hay digest ảnh nào.** Các đề xuất dưới đây chờ duyệt.
+**Đã duyệt và áp dụng mức nâng an toàn cho Python/Yarn; đang hoàn tất re-audit.**
+
+## Re-audit sau nâng — 2026-12-30
+
+- Python: re-audit `cvat/requirements/production.txt` còn **1 cảnh báo / 1 gói**,
+  `pillow 13.0.0` (CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9), chưa có bản vá.
+  `fonttools 4.60.2`, `idna 3.15`, `sqlparse 0.6.1`, `pyarrow 26.0.1` đã được dựng
+  thành công trong `brycen/cvat-server:2.87.0` và chạy runtime bình thường.
+- Yarn: re-audit còn **13 advisory / 3 gói** (`fabric 5.3.0`,
+  `html-minifier-terser 6.1.0`, `svgo 1.3.2`), gồm 5 high và 8 moderate; các nhóm khác đã
+  giảm khỏi báo cáo. Fabric và SVGO còn cần quyết định nâng major; SVGO 2.x không tương
+  thích trực tiếp với `react-svg-loader` đã kiểm tra build và buộc giữ nguyên SVGO 1.x.
+- Trivy app sau rebuild: server còn **138 finding** (0 critical, 8 high, 117 medium,
+  13 low), UI còn **19 finding** (0 critical, 9 high, 7 medium, 3 low). Server giảm
+  4 finding sau nâng PyArrow; UI không đổi do base Alpine busybox/ssl_client.
+- Runtime sau redeploy: `cvat_ui`, `cvat_server`, `cvat_grafana:13.4.1` chạy khỏe;
+  `/api/server/about` 200, `/api/auth/rules` 200, đăng ký POST 404, HTTP→HTTPS 301.
 
 ## 1. Python — pip-audit
 

@@ -509,7 +509,9 @@ class CVATApplication extends React.PureComponent<CVATAppProps & RouteComponentP
     private supportCVAT = (): void => {
         const { updateGrowthData } = this.props;
         updateGrowthData({ githubPromptSupportClicked: true });
-        window.open(appConfig.GITHUB_URL, '_blank', 'noopener,noreferrer');
+        if (appConfig.GITHUB_URL) {
+            window.open(appConfig.GITHUB_URL, '_blank', 'noopener,noreferrer');
+        }
     };
 
     // Where you go depends on your URL

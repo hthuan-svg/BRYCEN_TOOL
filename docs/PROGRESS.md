@@ -31,4 +31,15 @@
   0 critical/9 high) và 8 ảnh phụ thuộc. Báo cáo tại `docs/SECURITY_AUDIT.md`; **chưa nâng
   dependency hay đổi digest ảnh**, chờ duyệt.
 - Cập nhật `docs/CHANGES_TO_BASE.md`, `docs/NOTES.md`; `utils/branding_check.py` PASSED;
-  `tests/deploy/test_h2_config.py` 10/10; chưa commit theo yêu cầu.
+  `tests/deploy/test_h2_config.py` 10/10.
+- Re-audit sau nâng: `pillow 13.0.0` còn 1 CVE chưa có bản vá; Yarn còn 13 advisory / 3 gói;
+  Trivy server 138 finding (0 critical/8 high), Trivy UI 19 (0 critical/9 high).
+- Redeploy VM với `fonttools 4.60.2`, `idna 3.15`, `sqlparse 0.6.1`, `pyarrow 26.0.1`,
+  UI Yarn mới và Grafana 13.4.1: API 200, đăng ký 404, HTTP→HTTPS 301, stack chạy khỏe.
+- Cấu hình backup cron hàng ngày lúc 02:30 qua `/etc/crontab`, chạy root để truy cập Docker.
+  Đã tạo và xác minh backup thật `backup-20261230T040651Z`; PostgreSQL và hai volume đều có
+  checksum SHA256 hợp lệ. Tạo superuser `itadmin`, password chỉ lưu root mode 600 ngoài repo.
+- Cert công ty chưa được cung cấp: VM hiện giữ cert self-signed CN=192.168.249.75 đã khớp key.
+- UI runtime đã sửa 2 undeclared branding config; build và deploy thành công; Playwright xác nhận
+  `/auth/login` không còn page error, login `itadmin` thành công và redirect `/tasks`.
+  Chưa commit theo yêu cầu.

@@ -97,3 +97,13 @@
 - **Kiểm thử:** `tests/deploy/test_h2_config.py` (10 test tĩnh); runtime kiểm
   tra trên VM bằng ảnh `brycen/*` và backup/restore thật. Tài liệu:
   `deploy/README.md`, `docs/SECURITY_AUDIT.md`.
+- **Cập nhật dependency/audit:** 2026-12-30 nâng `fonttools 4.60.2`, `idna 3.15`,
+  `sqlparse 0.6.1`, `pyarrow 26.0.1`; thêm lock resolution Yarn để vá nhóm advisory
+  tương thích, build lại `brycen/cvat-server:2.87.0` và `brycen/cvat-ui:2.87.0`.
+  Grafana nâng `13.4.0` → `13.4.1` cùng digest. Re-audit: pip còn `pillow` không có
+  bản vá; Yarn còn 13 advisory / 3 gói; Trivy server 138 finding và UI 19 finding.
+- **Sửa runtime UI branding:** phát hiện bundle crash do export undeclared
+  `DATASET_MANIFEST_GUIDE_URL` và `GITHUB_URL` trong `cvat-ui/src/config.tsx:129-140`;
+  đặt 2 URL ngoài là `null` và guard `GITHUB_URL` khi mở cửa sổ trong
+  `cvat-ui/src/components/cvat-app.tsx:509-513`. Build UI/type-check pass; Playwright xác nhận
+  `/auth/login` mount, login admin redirect `/tasks`, không còn page error.
