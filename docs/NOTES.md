@@ -92,3 +92,6 @@ Một warning được in trong output của cả hai lượt không phải test
   dở trước đó không được xoá theo luật giữ dữ liệu.
 - Cert hiện tại là self-signed CN=192.168.249.75, cert/key khớp public key. Chưa có cert công
   ty; không tự tạo thay thế mới vì SAN/issuer/private key do tổ chức cấp.
+- Theo quyết định H2-A: giữ dữ liệu test và không nâng dependency major/CVE ngoài phạm vi đã duyệt;
+  dọn tài khoản test `h2probe` và backup dở `backup-20261230T024900Z` nếu còn, giữ tất cả backup
+  hợp lệ, không xóa thư mục `pre-restore/`.
