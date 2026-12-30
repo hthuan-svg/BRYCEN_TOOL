@@ -107,3 +107,19 @@
   đặt 2 URL ngoài là `null` và guard `GITHUB_URL` khi mở cửa sổ trong
   `cvat-ui/src/components/cvat-app.tsx:509-513`. Build UI/type-check pass; Playwright xác nhận
   `/auth/login` mount, login admin redirect `/tasks`, không còn page error.
+
+## H2 — Quyền Analytics/Grafana — 2026-12-30
+
+- **File base của CVAT được sửa:** `cvat/apps/log_viewer/rules/analytics.rego`,
+  `cvat/apps/log_viewer/rules/tests/configs/analytics.csv` (không đổi file khác; compose và
+  rule Traefik dưới `deploy/` là file của ta).
+- **Thay đổi:**
+  - `analytics.rego`: thêm nhánh `allow if input.auth.user.privilege == "admin"` cạnh nhánh
+    `has_analytics_access` có sẵn; cổng OPA giờ đúng literal "superuser HOẶC có tick".
+  - `analytics.csv`: thêm dòng `Privilege=admin, HasAnalyticsAccess=N/A` để bộ sinh test
+    (`cvat/apps/iam/rules/tests/generate_tests.py`) khớp rego; đã chạy sinh lại test.
+- **Lý do/bước:** yêu cầu phân quyền Analytics; trước đây superuser chỉ vào được nhờ signal tự
+  gán flag (`cvat/apps/engine/signals.py:66-81`) — lệch flag (vd import fixture `raw=True`) sẽ
+  bị chặn oan. Chi tiết đánh giá an ninh ở `docs/NOTES.md`.
+- **Kiểm thử:** OPA test PASS 48/48 trên VM; E2E curl + Playwright (superuser 200, có tick 200,
+  không tick 403, dashboard tải thẳng không login Grafana).

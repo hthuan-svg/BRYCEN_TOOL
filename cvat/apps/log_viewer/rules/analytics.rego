@@ -26,6 +26,12 @@ import data.utils
 
 default allow := false
 
+# Company policy: analytics is open to superusers (privilege "admin") and to
+# any user with the "Has access to analytics" profile flag.
+allow if {
+    input.auth.user.privilege == "admin"
+}
+
 allow if {
     input.auth.user.has_analytics_access
 }

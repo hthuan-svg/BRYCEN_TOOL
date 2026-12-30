@@ -55,3 +55,14 @@ Ngày: 2026-12-30 — Tất cả hạng mục H2 đã xong, khả năng dùng s�
 - CVAT login → Tasks: ✓
 - CVAT login → Analytics → Grafana dashboard: ✓
 - Webhook Live 404 không ảnh hưởng (thiếu ClickHouse gRPC).
+
+### Phân quyền Analytics/Grafana (đã duyệt) — 2026-12-30
+
+- Cổng OPA (`analytics.rego` + CSV) cho phép **superuser HOẶC user có tick
+  "Has access to analytics"**; OPA test PASS 48/48.
+- Grafana chuyển sang anonymous **Viewer** sau forward-auth (theo thiết kế upstream): user hợp lệ
+  vào thẳng dashboard, không cần mật khẩu Grafana thứ hai; user không đủ điều kiện bị 403 tại
+  cổng CVAT. Chi tiết an ninh: `docs/NOTES.md`; sửa base: `docs/CHANGES_TO_BASE.md`.
+- Verified E2E: itadmin (superuser) → dashboard; probe user có tick → 200; không tick → 403;
+  Playwright vào thẳng `/analytics/d/...` không login Grafana, 0 lỗi request `/analytics`.
+  Probe users đã xoá, còn lại `cvat`, `itadmin`.

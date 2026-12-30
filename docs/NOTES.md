@@ -114,3 +114,31 @@ Sau khi deploy, trình duyệt nhận lỗi Grafana `ChunkLoadError/403` sau khi
 
 **Bảo mật**: Thay đổi giữ nguyên hoạt động forward-auth và authentication flow; chỉ thay đổi
 cách Traefik truyền Host header để Grafana validate đúng Origin.
+
+### Quyền truy cập Analytics/Grafana — 2026-12-30 (đã duyệt)
+
+Yêu cầu: account được vào Analytics/Grafana là account **superuser** hoặc có tick
+**"Has access to analytics"** trong Profile khi tạo user. Thực hiện 2 thay đổi:
+
+1. **Cứng hoá cổng OPA** (`cvat/apps/log_viewer/rules/analytics.rego`): trước đây rego chỉ đọc
+   flag `has_analytics_access`; superuser chỉ vào được nhờ signal tự động gán flag
+   (`cvat/apps/engine/signals.py:66-81`, bỏ qua khi import fixture `raw=True`). Thêm nhánh
+   `allow if input.auth.user.privilege == "admin"` để cổng itself đúng literal spec; thêm dòng
+   `Privilege=admin` tương ứng vào `cvat/apps/log_viewer/rules/tests/configs/analytics.csv`.
+   OPA test PASS 48/48 (`compose run cvat_opa test cvat/apps/*/rules`).
+2. **Đổi mô hình đăng nhập Grafana** (`deploy/docker-compose.prod.yml`): từ "login form + basic
+   auth + 1 mật khẩu admin chung" (H2) về mô hình upstream — `GF_AUTH_ANONYMOUS_ENABLED=true`,
+   `GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer`, `GF_AUTH_DISABLE_LOGIN_FORM=true`,
+   `GF_AUTH_BASIC_ENABLED=false`. Lý do: với login riêng, user thường có tick vẫn không thể vào
+   vì không có mật khẩu Grafana; quyền quyết định phải nằm ở cổng CVAT (forward-auth OPA), đúng
+   thiết kế upstream (`docker-compose.yml:382-385` — upstream dùng `ANONYMOUS_ORG_ROLE=Admin`,
+   ta hạ xuống `Viewer` an toàn hơn).
+
+**Đánh giá an ninh**: Grafana không publish port ra ngoài (chỉ traefik expose); mọi request
+`/analytics/*` bắt buộc qua forward-auth CVAT với session/Authorization CVAT. Ai không superuser
+và không có tick → 403 tại cổng, không chạm được Grafana. Người hợp lệ vào dashboard với role
+Viewer (chỉ xem; sửa dashboard cần admin sửa provisioning). Giữ nguyên
+`GF_SECURITY_ADMIN_PASSWORD` (không dùng cho UI vì tắt basic/login form) và các thiết lập
+CSRF/sub-path đã duyệt. Verified E2E: itadmin (superuser) → 200 dashboard; user thường có tick →
+200; không tick → 403; Playwright vào thẳng `/analytics/d/...` không login Grafana, 0 lỗi
+request `/analytics`.

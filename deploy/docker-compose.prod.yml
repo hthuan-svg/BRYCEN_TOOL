@@ -325,9 +325,12 @@ services:
       CLICKHOUSE_HOST: clickhouse
       CLICKHOUSE_PORT: "8123"
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in deploy/.env}
-      GF_AUTH_BASIC_ENABLED: "true"
-      GF_AUTH_ANONYMOUS_ENABLED: "false"
-      GF_AUTH_DISABLE_LOGIN_FORM: "false"
+      # Single gate is the CVAT forward-auth (superuser or has_analytics_access);
+      # eligible users enter Grafana as anonymous Viewer without a second login.
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Viewer"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_SERVER_ROOT_URL: https://${CVAT_HOST:?set CVAT_HOST in deploy/.env}/analytics
       GF_SERVER_SERVE_FROM_SUB_PATH: "true"
