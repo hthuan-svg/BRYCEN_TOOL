@@ -167,14 +167,59 @@ const warningFrameCache=new Map(),timelineWarningIndex=new Map();let timelineWar
 const skippedIds=new Set();
 const checkedIds=new Set(),changedIds=new Set(),reviewPending=new Set();
 let rangeGroup,preferencesState={language:"vi",show_range:false},startupSession=null,sessionTimer;
+let tool3dLoginPromise=null;
+function csrfToken(){
+ const cookie=document.cookie.split('; ').find(value=>value.startsWith('tool3d_csrf='));
+ return cookie?decodeURIComponent(cookie.slice('tool3d_csrf='.length)):'';
+}
+function loginTool3d(){
+ if(tool3dLoginPromise)return tool3dLoginPromise;
+ const dialog=$('tool3dLoginDialog'),form=$('tool3dLoginForm'),status=$('tool3dLoginStatus'),submit=$('tool3dLoginSubmit');
+ dialog.onclose=()=>{if(tool3dLoginPromise){dialog.showModal();$('tool3dLoginUsername').focus();}};
+ status.textContent='';dialog.showModal();$('tool3dLoginUsername').focus();
+ tool3dLoginPromise=new Promise(resolve=>{
+  const onSubmit=async event=>{
+   event.preventDefault();submit.disabled=true;status.textContent='';
+   try{
+    const response=await fetch('/api/auth/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('tool3dLoginUsername').value,password:$('tool3dLoginPassword').value})});
+    const data=await response.json();
+    if(!response.ok){status.textContent=data?.error||'Đăng nhập không thành công';return;}
+    form.removeEventListener('submit',onSubmit);form.reset();dialog.close();tool3dLoginPromise=null;resolve();
+   }catch(error){status.textContent='Không thể kết nối dịch vụ đăng nhập';}
+   finally{submit.disabled=false;}
+  };
+  form.addEventListener('submit',onSubmit);
+ });
+ return tool3dLoginPromise;
+}
+async function ensureTool3dAuth(){
+ if(!window.TOOL3D_AUTH_REQUIRED)return;
+ const response=await fetch('/api/auth/session',{credentials:'same-origin'});
+ if(response.ok)return;
+ if(response.status!==401)throw Error('Không thể xác minh phiên đăng nhập Tool3D');
+ await loginTool3d();
+}
 async function api(path,body,options={}){
  if(referenceMode&&REFERENCE_BLOCKED_PATHS.has(path))throw new Error('Phiên Tham khảo chỉ cho phép xem; hãy chuyển sang Annotation hoặc Review để thao tác.');
  const history=window.ReviewHistory?.begin(path,body);
  const requestBody=body===undefined?undefined:{...body,...(history||{}),...(ACCOUNT_ACTIVITY_PATHS.has(path)?{account:window.OperatorAccount?.actor()||''}:{}),...(path!=='/api/scene-lock'&&body.scene_id===sceneLock.sceneId&&sceneLock.token?{_scene_lock_token:sceneLock.token}:{})};
  const profile=window.OperatorAccount?.read(),headers={'X-Operator-Account':profile?encodeURIComponent(JSON.stringify(profile)):'','X-BPO3D-Client-Session':browserClientSessionId()};
- if(requestBody!==undefined)headers['Content-Type']='application/json';
- try{const r=await fetch(path,{...(requestBody===undefined?{}:{method:'POST',body:JSON.stringify(requestBody)}),headers,...(options.keepalive?{keepalive:true}:{}),...(options.signal?{signal:options.signal}:{})});const d=await r.json();if(!r.ok)throw Error(d?.error||`HTTP ${r.status}`);if(d&&typeof d==='object'&&d.activity_log_error)console.error('Operation completed but activity log could not be written:',d.activity_log_error);if(d&&typeof d==='object'&&d.annotation_audit_warning){console.error('Annotation saved, but work-info audit could not be written:',d.annotation_audit_warning);message('Annotation đã lưu, nhưng không ghi được nhật ký: '+d.annotation_audit_warning);}window.ReviewHistory?.observe(r.headers?.get?.('X-Review-History'));return d;}
- finally{if(history)window.ReviewHistory.end();}
+  if(requestBody!==undefined)headers['Content-Type']='application/json';
+  const send=()=>{
+   const requestHeaders={...headers},csrf=csrfToken();
+   if(window.TOOL3D_AUTH_REQUIRED&&requestBody!==undefined&&csrf)requestHeaders['X-CSRF-Token']=csrf;
+   return fetch(path,{...(requestBody===undefined?{}:{method:'POST',body:JSON.stringify(requestBody)}),credentials:'same-origin',headers:requestHeaders,...(options.keepalive?{keepalive:true}:{}),...(options.signal?{signal:options.signal}:{})});
+  };
+  try{
+   let response=await send();
+   if(response.status===401&&window.TOOL3D_AUTH_REQUIRED){await loginTool3d();response=await send();}
+   const data=await response.json();
+   if(!response.ok)throw Error(data?.error||`HTTP ${response.status}`);
+   if(data&&typeof data==='object'&&data.activity_log_error)console.error('Operation completed but activity log could not be written:',data.activity_log_error);
+   if(data&&typeof data==='object'&&data.annotation_audit_warning){console.error('Annotation saved, but work-info audit could not be written:',data.annotation_audit_warning);message('Annotation đã lưu, nhưng không ghi được nhật ký: '+data.annotation_audit_warning);}
+   window.ReviewHistory?.observe(response.headers?.get?.('X-Review-History'));
+   return data;
+  }finally{if(history)window.ReviewHistory.end();}
 }
 async function refreshHistory(kind,value){
  if(kind.startsWith('error.'))reviewErrors.applyHistory(value);
@@ -1760,8 +1805,6 @@ function wireUI(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pointSizePanel.hidden){e.preventDefault();setPointSizePanel(false);pointSizeToggle.focus();}});
  $('prev').onclick=()=>{pausePlay();loadFrame(frameIndex-1);};$('next').onclick=()=>{pausePlay();loadFrame(frameIndex+1);};$('play').onclick=play;$('frameNumber').onkeydown=e=>{if(e.key==='Enter'){const index=F.frameIndex(manifest?.frame_order||[],e.target.value);if(index>=0){pausePlay();loadFrame(index);}else message('Không có frame '+e.target.value+' của tool');}};
  document.addEventListener('keydown',e=>{const focused=document.activeElement;if(focused?.isContentEditable)return;if((['TEXTAREA','SELECT'].includes(focused?.tagName)||(focused?.tagName==='INPUT'&&!['checkbox','range'].includes(focused.type)))||document.querySelector('dialog[open]'))return;if(e.defaultPrevented)return;if(e.key==='Escape'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(manifest&&selected!==null){e.preventDefault();selectTrack(null,false);}return;}const annotationMode=$('instances').dataset.panelMode==='annotation';if(e.key.toLowerCase()==='h'&&e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.repeat){e.preventDefault();toggleInterpolation();return;}if(e.key.toLowerCase()==='h'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();if(e.shiftKey)reviewErrors?.toggleShown();else QAU.toggleShown();return;}if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.toLowerCase()==='j'){e.preventDefault();toggleEdgeExtension();return;}if(QAU.handleShortcut(e))return;if(handleReviewShortcut(e))return;if(!annotationMode&&e.key.toLowerCase()==='g'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();toggleInterpolation();return;}if(e.key.toLowerCase()==='p'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();toggleTrajectory();}if(e.key===','){e.preventDefault();cycleAttributes();}if(e.key.toLowerCase()==='y'){e.preventDefault();focusSelected();}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pausePlay();loadFrame(frameIndex+(e.key==='ArrowLeft'?-1:1));}});window.addEventListener('blur',pausePlay);
- $('browseInput').onclick=()=>busy($('browseInput'),async()=>{const d=await api('/api/browse',{});if(d.path)$('importPath').value=d.path;},'importStatus');
- $('browseOutput').onclick=()=>busy($('browseOutput'),async()=>{const d=await api('/api/browse',{});if(d.path)$('outputPath').value=d.path;},'importStatus');
  $('importData').onclick=()=>busy($('importData'),async()=>{$('importStatus').textContent='Đang bắt đầu quét…';const inputPath=$('importPath').value.trim(),outputPath=$('outputPath').value.trim();if(!inputPath)throw Error('Hãy chọn thư mục Input');if(!referenceMode&&!outputPath)throw Error('Hãy chọn thư mục Output');const imported=await scanImportedFolder(inputPath,outputPath);if(!imported)return;$('importStatus').title='';await refreshScenes(true,imported[0]?.id,{onReady:()=>{$('importDialog').close();$('importStatus').textContent='';}});},'importStatus');
  $('cancelImport').onclick=cancelImportScan;
  $('importDialog').addEventListener('close',()=>{if(activeImportJob)cancelImportScan();});
@@ -1786,5 +1829,5 @@ function wireUI(){
   finally{shutdownConfirm.disabled=false;}
  };
 }
-(async()=>{wireUI();try{init3D();initReviewComments();setupCameras();const [o,p,saved]=await Promise.all([api('/api/ontology'),api('/api/preferences'),api('/api/session')]);ontology=o;preferencesState=p;rebuildRangeRings();window.SubviewLayout.apply(p);QAU.configure(p);startupSession={...saved,...(readClientSession()||{})};$('importPath').value=saved.input_root||'';$('outputPath').value=saved.output_root||'';window.I18n.setLanguage(p.language);showRanges(p.show_range);updateColorControls();loadFeaturePreferences();nav();await chooseStartupMode();$('outputImportRow').hidden=referenceMode;await refreshScenes(false,startupSession.scene_id);}catch(e){const probe=document.createElement('canvas'),webglAvailable=!!probe.getContext('webgl2');message(webglAvailable?'Không thể khởi tạo ứng dụng: '+e.message:'Không mở được môi trường 3D: '+e.message+'\nCần Chrome/Edge hỗ trợ WebGL 2.');}})();
+(async()=>{wireUI();try{await ensureTool3dAuth();init3D();initReviewComments();setupCameras();const [o,p,saved]=await Promise.all([api('/api/ontology'),api('/api/preferences'),api('/api/session')]);ontology=o;preferencesState=p;rebuildRangeRings();window.SubviewLayout.apply(p);QAU.configure(p);startupSession={...saved,...(readClientSession()||{})};$('importPath').value=saved.input_root||'';$('outputPath').value=saved.output_root||'';window.I18n.setLanguage(p.language);showRanges(p.show_range);updateColorControls();loadFeaturePreferences();nav();await chooseStartupMode();$('outputImportRow').hidden=referenceMode;await refreshScenes(false,startupSession.scene_id);}catch(e){const probe=document.createElement('canvas'),webglAvailable=!!probe.getContext('webgl2');message(webglAvailable?'Không thể khởi tạo ứng dụng: '+e.message:'Không mở được môi trường 3D: '+e.message+'\nCần Chrome/Edge hỗ trợ WebGL 2.');}})();
  setupRangeSettings();

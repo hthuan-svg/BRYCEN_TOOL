@@ -1,4 +1,4 @@
-# BRYCEN ANNOTATION production deployment (H2)
+# BRYCEN ANNOTATION production deployment (H2/H3)
 
 Production runs on Docker Compose using the base `docker-compose.yml` plus
 `deploy/docker-compose.prod.yml`. The override builds the application images
@@ -26,6 +26,18 @@ This creates `deploy/.env` (mode 600, gitignored) with strong random values for
 existing file. Never commit `deploy/.env`.
 
 `deploy/.env.example` documents the required variable names without values.
+
+Provision the separate Tool3D login before starting the H3 service:
+
+```bash
+bash deploy/init-tool3d-secrets.sh
+```
+
+The script prompts for a username and hidden password, generates the signing key,
+and refuses to overwrite an existing `deploy/tool3d-secrets/` directory. It does
+not read or modify `deploy/.env`. Secret files are gitignored; keep the directory
+private and do not print or commit their values. Tool3D uses this shared H3
+service credential; job-scoped platform authorization is part of H4.
 
 ## 3. TLS certificate
 
@@ -61,8 +73,11 @@ HTTP Grafana router with an HTTPS-only one.
 ```
 
 Only Traefik publishes ports (80, 443). All other services stay on the internal
-`cvat` network. Every service has restart policy `unless-stopped`, resource
-limits, and json-file log rotation.
+`cvat` network. Tool3D runs non-root, uses the named `tool3d_data` volume and the
+separate Docker secrets, and exposes only its internal `/health` check; it has no
+published host port. The H4 browser bridge is not part of this H3 deployment.
+Every service has restart policy `unless-stopped`, resource limits, and json-file
+log rotation.
 
 Create an administrator (open registration is disabled in production):
 
@@ -79,7 +94,9 @@ Create an administrator (open registration is disabled in production):
 
 `backup.sh` dumps PostgreSQL (`pg_dump -Fc`), archives the `cvat_data` and
 `cvat_keys` volumes, and writes `SHA256SUMS`. Backups are stored under
-`deploy/backups/` (gitignored) with mode 600 on the `.env`.
+`deploy/backups/` (gitignored) with mode 600 on the `.env`. The current backup and
+restore scripts do not include `tool3d_data`; protect that volume separately
+before relying on this routine for Tool3D annotations.
 
 `restore.sh` verifies checksums, takes a safety backup of the current state
 first, stops application services, restores PostgreSQL and both volumes, then

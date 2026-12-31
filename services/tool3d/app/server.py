@@ -51,6 +51,7 @@ from annotation_store import AnnotationStore
 from core.scene_lock import SceneLockError, SceneLockManager
 from review_errors import SessionErrorStore, error_config
 from status_manager_server import StatusManagerHTTPServer
+import auth
 
 HERE = Path(__file__).resolve().parent.parent
 WORK = Path(env_value('BRYCEN_BPO3D_HOME', str(HERE / 'workspace'))).resolve()
@@ -96,6 +97,44 @@ class ClientScopedDict(MutableMapping):
 SCENES = ClientScopedDict('scenes')
 SCENE_PATHS = ClientScopedDict('scene_paths')
 FILES = {}
+STATIC_FILES = {
+    '/annotation-info.js': 'annotation-info.js',
+    '/view-presets.js': 'view-presets.js',
+    '/pause-screen.js': 'pause-screen.js',
+    '/work-info-admin.js': 'work-info-admin.js',
+    '/work-info.js': 'work-info.js',
+    '/warning-groups.js': '../core/warning_groups.js',
+    '/spatial-presence.js': '../core/spatial_presence.js',
+    '/shortcuts.js': 'shortcuts.js',
+    '/brycen-logo.png': 'brycen-logo.png',
+    '/brycen.ico': 'brycen.ico',
+    '/app-lifetime.js': 'app-lifetime.js',
+    '/class-locks.js': 'class-locks.js',
+    '/point-codec.js': 'point-codec.js',
+    '/point-cache.js': 'point-cache.js',
+    '/point-worker.js': 'point-worker.js',
+    '/review-history.js': 'review-history.js',
+    '/qa-spatial.js': 'qa-spatial.js',
+    '/qa-policy.js': 'qa-policy.js',
+    '/qa-ui.js': 'qa-ui.js',
+    '/qa-engine.js': 'qa-engine.js',
+    '/qa-bridge.js': 'qa-bridge.js',
+    '/qa-worker.js': 'qa-worker.js',
+    '/subview-layout.js': 'subview-layout.js',
+    '/work-timer.js': 'work-timer.js',
+    '/': 'index.html',
+    '/style.css': 'style.css',
+    '/app.js': 'app.js',
+    '/editor.js': 'editor.js',
+    '/engine.js': 'engine.js',
+    '/review-utils.js': 'review-utils.js',
+    '/review-features.js': 'review-features.js',
+    '/warning-worker.js': 'warning-worker.js',
+    '/i18n.js': 'i18n.js',
+}
+AUTH_PUBLIC_PATHS = frozenset(STATIC_FILES) | frozenset((
+    '/review-errors.js', '/review-errors.css', '/auth-config.js',
+))
 SESSION = WORK / 'session.json'
 PREFERENCES = WORK / 'preferences.json'
 SESSION_LOCK = threading.RLock()
@@ -1287,8 +1326,10 @@ def run_in_client_session(session_id,c,ids,job,day,profile):
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
+    AUTH_PUBLIC_PATHS = AUTH_PUBLIC_PATHS
+
     def log_message(self, *args): pass
-    def json(self, data, code=200):
+    def json(self, data, code=200, headers=()):
         history=None
         context=getattr(self,'_history_context',None)
         if code==200 and context:
@@ -1309,17 +1350,32 @@ class Handler(http.server.BaseHTTPRequestHandler):
         b = json.dumps(data, ensure_ascii=False).encode()
         self.send_response(code); self.send_header('Content-Type', 'application/json; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.send_header('Cache-Control', 'no-store')
         if history:self.send_header('X-Review-History',json.dumps(history))
+        for name, value in headers:self.send_header(name,value)
         self.end_headers(); self.wfile.write(b)
     def serve(self, path):
         if not path.is_file(): return self.json({'error': 'File không tồn tại'}, 404)
         mime='text/javascript' if path.suffix.lower()=='.js' else mimetypes.guess_type(path.name)[0] or 'application/octet-stream'
         self.send_response(200); self.send_header('Content-Type', mime); self.send_header('Content-Length', str(path.stat().st_size)); self.send_header('Cache-Control', 'no-cache'); self.end_headers()
         with path.open('rb') as f: shutil.copyfileobj(f, self.wfile, 262144)
+    @auth.protect
     @client_session_request
     @operator_account_request
     def do_GET(self):
         try:
             url = urllib.parse.urlsplit(self.path); q = urllib.parse.parse_qs(url.query); p = url.path
+            if p == auth.HEALTH_PATH:
+                return self.json({'status': 'ok'})
+            if p == '/auth-config.js':
+                body = f'window.TOOL3D_AUTH_REQUIRED = {str(auth.auth_required()).lower()};'.encode('ascii')
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/javascript; charset=utf-8')
+                self.send_header('Content-Length', str(len(body)))
+                self.send_header('Cache-Control', 'no-store')
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            if p == '/api/auth/session':
+                return self.json({'authenticated': True})
             if p == '/api/instance':
                 with APP_LIFETIME.lock:
                     if APP_LIFETIME.enabled and not APP_LIFETIME.pages:APP_LIFETIME.empty_since=APP_LIFETIME.clock()
@@ -1443,11 +1499,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if p.startswith('/asset/'): return self.serve(FILES[p.rsplit('/', 1)[1]])
             if p in ('/review-errors.js','/review-errors.css'):
                 return self.serve(HERE/'static'/p[1:])
-            static = {'/annotation-info.js':'annotation-info.js','/view-presets.js':'view-presets.js','/pause-screen.js':'pause-screen.js','/work-info-admin.js':'work-info-admin.js','/work-info.js':'work-info.js','/warning-groups.js':'../core/warning_groups.js','/spatial-presence.js':'../core/spatial_presence.js','/shortcuts.js':'shortcuts.js','/brycen-logo.png':'brycen-logo.png','/brycen.ico':'brycen.ico','/app-lifetime.js':'app-lifetime.js','/class-locks.js':'class-locks.js','/point-codec.js':'point-codec.js','/point-cache.js':'point-cache.js','/point-worker.js':'point-worker.js','/review-history.js':'review-history.js','/qa-spatial.js':'qa-spatial.js','/qa-policy.js':'qa-policy.js','/qa-ui.js':'qa-ui.js','/qa-engine.js':'qa-engine.js','/qa-bridge.js':'qa-bridge.js','/qa-worker.js':'qa-worker.js','/subview-layout.js':'subview-layout.js','/work-timer.js':'work-timer.js','/': 'index.html', '/style.css': 'style.css', '/app.js': 'app.js', '/editor.js':'editor.js', '/engine.js': 'engine.js', '/review-utils.js': 'review-utils.js', '/review-features.js': 'review-features.js', '/warning-worker.js':'warning-worker.js', '/i18n.js':'i18n.js'}
-            if p in static: return self.serve(HERE / 'static' / static[p])
+            static = STATIC_FILES
+            if p in STATIC_FILES: return self.serve(HERE / 'static' / STATIC_FILES[p])
             return self.json({'error': 'Không tìm thấy'}, 404)
         except (KeyError, ValueError) as e: self.json({'error': str(e)}, 400)
         except (BrokenPipeError, ConnectionResetError): pass
+    @auth.protect
     @client_session_request
     @operator_account_request
     def do_POST(self):
@@ -1457,15 +1514,34 @@ class Handler(http.server.BaseHTTPRequestHandler):
         try:
             # Reject browser cross-origin writes; server is bound to loopback only.
             origin = self.headers.get('Origin')
-            if origin and urllib.parse.urlsplit(origin).netloc != self.headers.get('Host'): return self.json({'error': 'Origin không hợp lệ'}, 403)
-            n = int(self.headers.get('Content-Length', '0'))
+            if not auth.auth_required() and origin and urllib.parse.urlsplit(origin).netloc != self.headers.get('Host'): return self.json({'error': 'Origin không hợp lệ'}, 403)
+            try:
+                n = int(self.headers.get('Content-Length', '0'))
+            except ValueError as error:
+                self.close_connection = True
+                raise ValueError('Content-Length không hợp lệ') from error
             max_body = (
-                128 * 1024 * 1024 if self.path.startswith('/api/qa/')
+                4096 if self.path == auth.LOGIN_PATH
+                else 128 * 1024 * 1024 if self.path.startswith('/api/qa/')
                 else 20 * 1024 * 1024 if self.path in ('/api/review-errors', '/api/annotation/batch')
                 else 2 * 1024 * 1024
             )
-            if n > max_body: raise ValueError('Yêu cầu quá lớn; hãy nhập đường dẫn thư mục local')
+            if n < 0:
+                self.close_connection = True
+                raise ValueError('Content-Length không hợp lệ')
+            if n > max_body:
+                self.close_connection = True
+                raise ValueError('Yêu cầu quá lớn; hãy nhập đường dẫn thư mục local')
             d = json.loads(self.rfile.read(n) or b'{}')
+            if self.path == auth.LOGIN_PATH:
+                try:
+                    result = auth.login(d.get('username'), d.get('password'))
+                except RuntimeError:
+                    return self.json({'error': 'Tool3D authentication is unavailable'}, 503)
+                if result is None:
+                    return self.json({'error': 'Thông tin đăng nhập không hợp lệ'}, 401)
+                response, cookies = result
+                return self.json(response, headers=cookies)
             if self.path == '/api/work-info/admin-login':
                 if d.get('scene_id') not in SCENES:raise ValueError('Scene not found')
                 try:return self.json(ADMIN_SESSIONS.login(d.get('username'),d.get('password'),d['scene_id']))
@@ -1919,10 +1995,6 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if self.path == '/api/import/cancel':
                 job_id=str(d.get('job_id',''))
                 return self.json(cancel_import_job(job_id,client_session_id()))
-            if self.path == '/api/browse':
-                from folder_picker import choose_folder
-                folder = choose_folder(preferences()['language'])
-                return self.json({'path': folder})
             self.json({'error': 'Không tìm thấy'}, 404)
         except Exception as e: self.json({'error': str(e)}, 400)
         finally:
@@ -1993,10 +2065,12 @@ INSTANCE_URL=None
 
 def main():
     global INSTANCE_URL
+    auth.validate_configuration()
     activity_log().rotate()
     port = int(env_value('BRYCEN_BPO3D_PORT', '8770'))
+    host = '0.0.0.0' if auth.auth_required() else '127.0.0.1'
     class Server(http.server.ThreadingHTTPServer): daemon_threads = True
-    server = Server(('127.0.0.1', port), Handler)
+    server = Server((host, port), Handler)
     status_port = int(env_value('BRYCEN_BPO3D_STATUS_PORT', '55195'))
     try:
         status_server = StatusManagerHTTPServer(('127.0.0.1', status_port), WORK, APP_LIFETIME)

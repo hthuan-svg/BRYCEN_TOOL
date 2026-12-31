@@ -43,7 +43,7 @@ def check_runtime():
                 'static/qa-spatial.js','static/qa-policy.js','static/qa-ui.js','static/qa-engine.js','static/qa-worker.js','static/qa-bridge.js','static/subview-layout.js','static/style.css','static/review-features.js','static/warning-worker.js']
     required += ['app/work_info_config.json','app/annotation_store.py','app/asset_cache.py','app/backup.py',
                  'app/error.json','app/folder_picker.py','app/layout.py','app/ontology_store.py',
-                 'app/portable_start.py','app/qa_store.py','app/raw_source.py','app/task_scope.py',
+                 'app/portable_start.py','app/auth.py','app/qa_store.py','app/raw_source.py','app/task_scope.py',
                  'app/review_error_storage.py','app/review_errors.py','app/review_store.py','app/status_manager_server.py',
                  'app/scene.py','app/server.py']
     required += ['core/scene_status_manager.py','static/status-manager.html',

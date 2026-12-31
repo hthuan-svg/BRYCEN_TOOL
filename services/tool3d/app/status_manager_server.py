@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import urllib.parse
 
+import auth
 from core.scene_status_manager import (
     scene_status_account_stats,
     scene_status_detail,
@@ -26,6 +27,10 @@ class StatusManagerHTTPServer(ThreadingHTTPServer):
 
 
 class StatusManagerHandler(BaseHTTPRequestHandler):
+    AUTH_PUBLIC_PATHS = frozenset((
+        '/', '/status-manager.css', '/status-manager.js', '/app-lifetime.js',
+    ))
+
     def __init__(self, *args, workspace, **kwargs):
         self.workspace = workspace
         super().__init__(*args, **kwargs)
@@ -33,12 +38,14 @@ class StatusManagerHandler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def _json(self, data, code=200):
+    def _json(self, data, code=200, headers=()):
         body = json.dumps(data, ensure_ascii=False).encode('utf-8')
         self.send_response(code)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
+        for name, value in headers:
+            self.send_header(name, value)
         self.end_headers()
         self.wfile.write(body)
 
@@ -53,6 +60,7 @@ class StatusManagerHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    @auth.protect
     def do_GET(self):
         url = urllib.parse.urlsplit(self.path)
         try:
@@ -80,11 +88,12 @@ class StatusManagerHandler(BaseHTTPRequestHandler):
         except OSError as error:
             return self._json({'error': str(error)}, 500)
 
+    @auth.protect
     def do_POST(self):
         if urllib.parse.urlsplit(self.path).path != '/api/app-lifetime':
             return self._json({'error': 'Không tìm thấy'}, 404)
         origin = self.headers.get('Origin')
-        if origin and urllib.parse.urlsplit(origin).netloc != self.headers.get('Host'):
+        if not auth.auth_required() and origin and urllib.parse.urlsplit(origin).netloc != self.headers.get('Host'):
             return self._json({'error': 'Origin không hợp lệ'}, 403)
         try:
             length = int(self.headers.get('Content-Length', '0'))

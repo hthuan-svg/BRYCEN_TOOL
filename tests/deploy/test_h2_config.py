@@ -88,9 +88,9 @@ class H2ConfigTest(unittest.TestCase):
         cls.prod_text = PROD_COMPOSE.read_text(encoding="utf-8")
         cls.services = cls.prod["services"]
 
-    def test_all_base_services_overridden(self):
-        self.assertEqual(set(self.services), set(ALL_SERVICES))
+    def test_all_base_services_are_overridden_and_h3_adds_only_tool3d(self):
         self.assertEqual(set(self.base["services"]), set(ALL_SERVICES))
+        self.assertEqual(set(self.services), set(ALL_SERVICES) | {"tool3d"})
 
     def test_app_images_built_from_source_and_company_named(self):
         for name in APP_SERVER_SERVICES:

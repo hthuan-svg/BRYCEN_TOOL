@@ -270,6 +270,42 @@ services:
           cpus: "0.5"
           memory: 512m
 
+  tool3d:
+    image: brycen/tool3d:20261230
+    build:
+      context: ./services/tool3d
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      BRYCEN_BPO3D_HOME: /data
+      BRYCEN_BPO3D_PORT: "8770"
+      BRYCEN_BPO3D_STATUS_PORT: "55195"
+      TOOL3D_AUTH_REQUIRED: "1"
+      TOOL3D_ALLOWED_ORIGIN: "https://${CVAT_HOST:?set CVAT_HOST in deploy/.env}"
+      TOOL3D_AUTH_USERNAME_FILE: /run/secrets/tool3d_auth_username
+      TOOL3D_AUTH_PASSWORD_FILE: /run/secrets/tool3d_auth_password
+      JWT_SECRET_FILE: /run/secrets/tool3d_jwt_secret
+    secrets:
+      - tool3d_auth_username
+      - tool3d_auth_password
+      - tool3d_jwt_secret
+    volumes:
+      - tool3d_data:/data
+    networks:
+      - cvat
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8770/health', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 16g
+
   cvat_opa:
     image: openpolicyagent/opa:1.23.3@sha256:012b67c82077e3cefb3e461a619d76f02edc1ecac8bb6c5eb1488946ecf92b74
     restart: unless-stopped
@@ -342,3 +378,14 @@ services:
         limits:
           cpus: "0.5"
           memory: 1g
+
+volumes:
+  tool3d_data:
+
+secrets:
+  tool3d_auth_username:
+    file: ./deploy/tool3d-secrets/tool3d_auth_username
+  tool3d_auth_password:
+    file: ./deploy/tool3d-secrets/tool3d_auth_password
+  tool3d_jwt_secret:
+    file: ./deploy/tool3d-secrets/tool3d_jwt_secret
