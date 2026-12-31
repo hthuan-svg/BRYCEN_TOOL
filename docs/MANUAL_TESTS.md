@@ -1,6 +1,6 @@
 # Manual Tests — Tool3D F1–F30
 
-> Checklist này được lập từ `docs/FEATURES.md` và `docs/UI_SPEC.md`; chưa được thực hiện trong lượt baseline này. Không có F31+ hoặc mục “Đổi” được xác minh trong inventory hiện tại.
+> Checklist này được lập từ `docs/FEATURES.md` và `docs/UI_SPEC.md`. Trong lượt H3, chỉ login-gate browser smoke (local + VM) và security/persistence smoke trong container được chạy; full F1–F30 chưa chạy. Không có F31+ hoặc mục “Đổi” được xác minh trong inventory hiện tại.
 
 ## Chuẩn bị an toàn
 
@@ -36,14 +36,22 @@
 | F21 | Đặt trạng thái một ID rồi bulk trên scene giả; mở audit và xác nhận giá trị/lịch sử. | `test_scene_status.py`, `test_scene_status_manager.py`, `test_status_statistics.cjs`. |
 | F22 | Chạy work timer trên scene giả; pause/resume, kết thúc và đối chiếu work-info JSON/TXT chỉ trong thư mục giả. | `test_work_info_scene_filename.py`, `test_bulk_tracking_performance.py` kiểm tra một phần dữ liệu/báo cáo. |
 | F23 | Dùng ledger giả trong môi trường test; preview, lưu và chuyển attribution test; đối chiếu audit/tổng trước và sau. Không nhập ledger thật. | Chưa thấy test UI admin preview/save/transfer. |
-| F24 | Chọn profile giả (location/name), lưu, reload tool và xác nhận profile được nạp; dùng hai profile giả để kiểm tra tách account. | `test_operator_account.py`, `test_operator_account_scope.cjs`. |
-| F25 | Chỉ khi có endpoint test cô lập: kết nối bằng thông tin test được cung cấp ngoài tài liệu, xem task giả và tải một task vào destination riêng. Nếu không có endpoint, ghi BLOCKED. | Chưa thấy test kết nối/tải task. |
-| F26 | Chỉ khi F25 có endpoint test: chạy download task giả, pause/resume/stop và kiểm tra status, report/history/cache trong destination test. Nếu không có endpoint, ghi BLOCKED. | Chưa thấy test download job end-to-end. |
+| F24 | Chọn profile giả (location/name), lưu, reload tool và xác nhận profile được nạp; dùng hai profile giả để kiểm tra tách account. Persistence profile qua restart đã xác minh ở mức API/file trên VM (2026-12-31); UI reload + 2 profile tách account chưa chạy. | `test_operator_account.py`, `test_operator_account_scope.cjs`. |
+| F25 | `BLOCKED — không có endpoint test cô lập/task giả` trong lượt H3; không dùng endpoint live. | Chưa thấy test kết nối/tải task. |
+| F26 | `BLOCKED — không có endpoint test cô lập/task giả` trong lượt H3; phụ thuộc endpoint F25. | Chưa thấy test download job end-to-end. |
 | F27 | Đổi từng nhóm preference cần kiểm tra (ngôn ngữ, màu/point, range/QA, layout), reload và xác nhận giá trị được giữ trong workspace giả. | Chưa thấy test round-trip preference UI. |
 | F28 | Mở Status Manager trên fixture giả; lọc ngày/account/scene/ID, đối chiếu số liệu, xác nhận trang chỉ xem không sửa status. | `test_scene_status_manager.py`, `test_status_statistics.cjs` kiểm tra API/statistics, không browser E2E. |
 | F29 | Chuyển Vietnamese/Japanese/English/Myanmar rồi reload; xác nhận menu và nhãn được cập nhật, không mất trạng thái test cần giữ. | Chưa thấy test chuyển ngôn ngữ UI end-to-end. |
 | F30 | Export annotation scene giả thành ZIP; mở ZIP và xác nhận có `result/<frame>.json` cho frame có dữ liệu, không có file ngoài fixture. | Chưa thấy test annotation ZIP export trong suite hiện có. |
 
+## Kết quả lượt H3 — cập nhật cuối
+
+- **Browser smoke duy nhất:** login modal xuất hiện trước startup API bootstrap; Escape hai lần không đóng modal (`services/tool3d/static/index.html:63-71`; `services/tool3d/static/app.js:175-200,1832`). Không kiểm chứng end-to-end cho annotation/review.
+- **Tự động:** Tool3D Python 99/99, Node 56/56, deploy H2+H3 15/15, security HTTP suite 18/18; `bash -n`, `py_compile`, Compose config với env giả temp, clean Docker build sau fix và local container HTTP smoke (health/login/session/API/CSRF/uploads) đều pass. Raw socket test yêu cầu 400 cho Content-Length âm (`services/tool3d/tests/test_security.py:226-243`); code hiện đóng connection trước khi reject length sai/âm/quá giới hạn (`services/tool3d/app/server.py:1518-1535,1998-2001`). TDD ghi nhận RED timeout/không response trước fix, GREEN sau fix.
+- **VM smoke (2026-12-31):** chạy trên VM `brycen-annotation` với project Compose cô lập `h3smoke-20261231` (không publish port, không chạm stack live `cvat`). Security HTTP smoke trong container 36/36 PASS (mirror `services/tool3d/tests/test_security.py:143-395`); persistence profile qua restart OK (`/data/operator_accounts.json`; `services/tool3d/app/server.py:351-378,1388`); login gate qua SSH direct-tcpip tunnel: dialog "Đăng nhập BRYCEN BPO 3D" (`services/tool3d/static/index.html:63-71`) hiển thị, Escape 2 lần không đóng; console 401/403 đúng kỳ vọng của đường http-tunnel (Origin `http://127.0.0.1:18771` không khớp `TOOL3D_ALLOWED_ORIGIN` — `deploy/docker-compose.prod.yml:285`; cookie `Secure` chặn login http theo thiết kế). Chi tiết: `docs/NOTES.md` mục "H3 — VM smoke hoàn tất — 2026-12-31".
+- **Chưa chạy:** F1–F24 và F27–F30 chưa thực hiện thủ công (cần ingress HTTPS/Traefik của H4 + dữ liệu scene giả); VM smoke đã chạy nhưng chỉ phủ security/persistence/login-gate, không phải các luồng UI trên.
+- **Blocked:** F25–F26 không chạy vì không có endpoint test cô lập với task giả; không dùng endpoint production.
+
 ## UI gate
 
-Không tìm thấy UI E2E gate đặc thù Tool3D trong `tests/cypress`; các test Tool3D hiện có là Python/Node logic và kiểm tra source. Inventory hiện tại không nêu màn hình mới ngoài F1–F30, nên không thay đổi cấu hình UI gate. Checklist trên là kiểm tra thủ công, chưa được chạy trong lượt này.
+Không tìm thấy UI E2E gate đặc thù Tool3D trong `tests/cypress`; các test Tool3D hiện có là Python/Node logic và kiểm tra source. Inventory hiện tại không nêu màn hình mới ngoài F1–F30, nên không thay đổi cấu hình UI gate. Checklist trên là kế hoạch kiểm thử; ngoài login-gate smoke đã nêu, các mục F1–F30 chưa được xác nhận thủ công trong lượt H3 (kể cả sau VM smoke 2026-12-31 — VM smoke chỉ phủ security/persistence/login-gate, không phải luồng UI đã đăng nhập).
