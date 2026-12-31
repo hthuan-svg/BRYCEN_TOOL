@@ -5914,7 +5914,7 @@ paths:
   /api/server/about:
     get:
       operationId: server_retrieve_about
-      summary: Get basic CVAT information
+      summary: Get basic platform information
       tags:
       - server
       security:
@@ -6781,8 +6781,7 @@ paths:
         to the '.jsonl' manifest file, if it is found in the list of files.
         For archives (e.g. '.zip'), a manifest file ('*.jsonl') is required when using
         the 'predefined' file ordering. Such file must be provided next to the archive
-        in the list of files. Read more about manifest files here:
-        https://docs.cvat.ai/docs/manual/advanced/dataset_manifest/
+        in the list of files. Read more about manifest files in the platform documentation.
 
         After all data is sent, the operation status can be retrieved via
         the `GET /api/requests/<rq_id>`, where **rq_id** is request ID returned for this request.
@@ -8893,8 +8892,7 @@ components:
     DataRequest:
       type: object
       description: |-
-        Read more about parameters here:
-        https://docs.cvat.ai/docs/manual/basics/create-annotation-task/#advanced-configuration
+        Read more about parameters in the platform documentation.
       properties:
         chunk_size:
           type: integer
@@ -8995,12 +8993,11 @@ components:
           default: false
           description: |
             Enable or disable task data chunk caching for the task.
-            Read more: https://docs.cvat.ai/docs/manual/advanced/data_on_fly/
         copy_data:
           type: boolean
           default: false
           description: |
-            Copy data from the server file share to CVAT during the task creation.
+            Copy data from the server file share to the platform during the task creation.
             This will create a copy of the data, making the server independent from
             the file share availability
         storage_method:
@@ -9871,7 +9868,7 @@ components:
             format: double
           description: For a 2D point, use [x, y] in image pixels. For a 2D region,
             use a flat list of image pixel coordinates [x1, y1, x2, y2, ...]. For
-            3D issues, use [x, y, z] for a point or the 16-value CVAT cuboid format.
+            3D issues, use [x, y, z] for a point or the 16-value standard cuboid format.
             The first nine cuboid values define its center, Euler rotation, and dimensions.
         metadata:
           allOf:
@@ -11389,7 +11386,7 @@ components:
             format: double
           description: For a 2D point, use [x, y] in image pixels. For a 2D region,
             use a flat list of image pixel coordinates [x1, y1, x2, y2, ...]. For
-            3D issues, use [x, y, z] for a point or the 16-value CVAT cuboid format.
+            3D issues, use [x, y, z] for a point or the 16-value standard cuboid format.
             The first nine cuboid values define its center, Euler rotation, and dimensions.
         metadata:
           allOf:
@@ -11933,7 +11930,7 @@ components:
             this instead of deleting accounts.
         cvat_usage_reason:
           description: |-
-            The main reason the user uses CVAT.
+            The main reason the user uses the platform.
 
             * `work_project` - work_project
             * `academic_research` - academic_research
@@ -15120,7 +15117,7 @@ components:
           nullable: true
         cvat_usage_reason:
           description: |-
-            The main reason the user uses CVAT.
+            The main reason the user uses the platform.
 
             * `work_project` - work_project
             * `academic_research` - academic_research
@@ -15472,6 +15469,3 @@ components:
         You can obtain an API key (the token) from the server response on
         the /api/auth/login/ endpoint.
       x-token-prefix: Token
-externalDocs:
-  description: CVAT documentation
-  url: https://docs.cvat.ai/docs/

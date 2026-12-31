@@ -103,7 +103,7 @@ export default function SettingsComponent({ plugin }: SettingsComponentProps): J
                             style={{ marginTop: 16 }}
                             type='warning'
                             showIcon
-                            message='Caching requires a secure connection. Open CVAT over HTTPS to enable it.'
+                            message='Caching requires a secure connection. Open the platform over HTTPS to enable it.'
                         />
                     </Col>
                 )}

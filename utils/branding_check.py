@@ -37,6 +37,9 @@ SCAN_PATHS = [
     "cvat/settings",
     "cvat/urls.py",
     "cvat/apps/engine/views.py",
+    "cvat/apps/engine/task.py",
+    "cvat/apps/engine/serializers.py",
+    "cvat/schema.yml",
     "cvat/apps/dataset_manager/bindings.py",
     "cvat/apps/growth/default_settings.py",
     "cvat/apps/iam/templates",
@@ -64,6 +67,10 @@ CVAT_STRING_FILES = [
     "cvat-core/src/server-proxy.ts",
     "cvat/apps/iam/templates/account/email/email_confirmation_message.html",
     "cvat/apps/organizations/templates/invitation/invitation_message.html",
+    "cvat/schema.yml",
+    "cvat/apps/engine/task.py",
+    "cvat/apps/engine/serializers.py",
+    "cvat-ui/plugins/cache/src/ts/components/settings-component.tsx",
 ]
 
 # Visible CVAT strings that must be replaced (checked outside comments),

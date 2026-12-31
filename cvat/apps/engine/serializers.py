@@ -398,7 +398,7 @@ class UserSerializer(serializers.ModelSerializer):
         source="profile.cvat_usage_reason",
         required=False,
         allow_blank=True,
-        help_text="The main reason the user uses CVAT.",
+        help_text="The main reason the user uses the platform.",
     )
     primary_role = serializers.CharField(
         source="profile.primary_role",
@@ -2806,8 +2806,7 @@ class ValidationParamsSerializer(serializers.ModelSerializer):
 
 class DataSerializer(serializers.ModelSerializer):
     """
-    Read more about parameters here:
-    https://docs.cvat.ai/docs/manual/basics/create-annotation-task/#advanced-configuration
+    Read more about parameters in the platform documentation.
     """
 
     image_quality = serializers.IntegerField(
@@ -2873,13 +2872,12 @@ class DataSerializer(serializers.ModelSerializer):
         default=False,
         help_text=textwrap.dedent("""\
             Enable or disable task data chunk caching for the task.
-            Read more: https://docs.cvat.ai/docs/manual/advanced/data_on_fly/
         """),
     )
     copy_data = serializers.BooleanField(
         default=False,
         help_text=textwrap.dedent("""\
-            Copy data from the server file share to CVAT during the task creation.
+            Copy data from the server file share to the platform during the task creation.
             This will create a copy of the data, making the server independent from
             the file share availability
         """),
@@ -4718,7 +4716,7 @@ class IssueWriteSerializer(WriteOnceMixin, serializers.ModelSerializer):
         help_text=(
             "For a 2D point, use [x, y] in image pixels. For a 2D region, use a flat list of "
             "image pixel coordinates [x1, y1, x2, y2, ...]. "
-            f"For 3D issues, use [x, y, z] for a point or the {CUBOID_POINTS_LENGTH}-value CVAT "
+            f"For 3D issues, use [x, y, z] for a point or the {CUBOID_POINTS_LENGTH}-value standard "
             "cuboid format. The first nine cuboid values define its center, Euler rotation, "
             "and dimensions."
         ),

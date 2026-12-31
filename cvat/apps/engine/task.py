@@ -635,8 +635,7 @@ def _restore_file_order_from_manifest(
         raise FileNotFoundError(
             "Uploaded files do no match the upload manifest file contents. "
             "Please check the upload manifest file contents and the list of uploaded files. "
-            "Mismatching files: {}{}. "
-            "Read more: https://docs.cvat.ai/docs/manual/advanced/dataset_manifest/".format(
+            "Mismatching files: {}{}. ".format(
                 ", ".join(mismatching_display),
                 f" (and {remaining_count} more). " if 0 < remaining_count else "",
             )
@@ -2342,8 +2341,7 @@ def initialize_task(
                     raise FileNotFoundError(
                         "Can't find upload manifest file '{}' "
                         "in the uploaded files. When the 'predefined' sorting method is used, "
-                        "this file is required in the input files. "
-                        "Read more: https://docs.cvat.ai/docs/manual/advanced/dataset_manifest/".format(
+                        "this file is required in the input files. ".format(
                             manifest_file or os.path.basename(db_data.get_manifest_path())
                         )
                     )
@@ -2506,7 +2504,7 @@ def _create_static_chunks(
         def update_progress(self, progress: float):
             progress_animation = "|/-\\"
 
-            status_message = "CVAT is preparing data chunks"
+            status_message = "The platform is preparing data chunks"
             if not progress:
                 status_message = "{} {}".format(
                     status_message, progress_animation[self._call_counter]
